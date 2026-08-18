@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Privacy-Tiered Omni-Agent Profile Schema",
+  "type": "object",
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "schema_version": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "source_priority": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "public_safe": { "type": "array", "items": { "$ref": "#/$defs/fieldRecord" } },
+        "private": { "type": "array", "items": { "$ref": "#/$defs/fieldRecord" } },
+        "sensitive": { "type": "array", "items": { "$ref": "#/$defs/fieldRecord" } },
+        "never_store_without_confirmation": { "type": "array", "items": { "$ref": "#/$defs/fieldRecord" } }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "agent_memory_and_instruction_preferences": { "type": "object", "additionalProperties": true },
+        "identity_and_canonical_information": { "type": "object", "additionalProperties": true },
+        "professional_identity_and_career": { "type": "object", "additionalProperties": true },
+        "technical_skills_and_expertise": { "type": "object", "additionalProperties": true },
+        "projects_and_portfolio": { "type": "object", "additionalProperties": true },
+        "education_and_learning": { "type": "object", "additionalProperties": true },
+        "values_style_and_soft_skills": { "type": "object", "additionalProperties": true },
+        "creativity_and_innovation": { "type": "object", "additionalProperties": true },
+        "beliefs_and_philosophy": { "type": "object", "additionalProperties": true },
+        "social_community_and_networks": { "type": "object", "additionalProperties": true },
+        "health_fitness_and_wellness": { "type": "object", "additionalProperties": true },
+        "personal_life_and_relationships": { "type": "object", "additionalProperties": true },
+        "lifestyle_home_and_daily_living": { "type": "object", "additionalProperties": true },
+        "food_groceries_and_dining": { "type": "object", "additionalProperties": true },
+        "gifts_wishlists_and_shopping": { "type": "object", "additionalProperties": true },
+        "travel_vacation_and_experiences": { "type": "object", "additionalProperties": true },
+        "sports_and_physical_activities": { "type": "object", "additionalProperties": true },
+        "finances_business_and_accounts": { "type": "object", "additionalProperties": true },
+        "brand_public_presence_and_autonomy": { "type": "object", "additionalProperties": true },
+        "future_vision_and_goals": { "type": "object", "additionalProperties": true },
+        "unique_and_miscellaneous": { "type": "object", "additionalProperties": true },
+        "summary_and_reflection": { "type": "object", "additionalProperties": true }
+      },
+      "additionalProperties": false
+    },
+    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflictRecord" } }
+  },
+  "required": ["metadata", "privacy", "profile"],
+  "$defs": {
+    "fieldRecord": {
+      "type": "object",
+      "properties": {
+        "field": { "type": "string" },
+        "value": {},
+        "visibility": { "type": "string", "enum": ["public_safe", "private", "sensitive", "never_store_without_confirmation"] },
+        "source": { "type": "string" },
+        "confidence": { "type": "number" },
+        "timestamp": { "type": "string" },
+        "evidence": { "type": "string" }
+      },
+      "required": ["field", "value", "visibility"],
+      "additionalProperties": false
+    },
+    "conflictRecord": {
+      "type": "object",
+      "properties": {
+        "field": { "type": "string" },
+        "values": { "type": "array", "items": {} },
+        "resolution": {},
+        "reason": { "type": "string" }
+      },
+      "required": ["field", "values"],
+      "additionalProperties": false
+    }
+  }
+}
