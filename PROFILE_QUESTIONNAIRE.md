@@ -1,535 +1,726 @@
-# 🎯 Comprehensive Personal & Professional Profile Questionnaire
+# 🧭 Privacy-Safe Omni-Agent Questionnaire
 
-Complete this questionnaire to generate a deterministic dataset that will inform every aspect of your GitHub profile, personal brand, and digital presence.
+This questionnaire is designed to help an AI system support you across **work, life, creativity, wellness, planning, and personal preference domains**.
 
----
+It is built for:
+- **agent memory**
+- **instruction hierarchy**
+- **personalization**
+- **privacy-aware autonomy**
+- **cross-model consistency**
 
-## SECTION 1: PROFESSIONAL IDENTITY & CAREER
+## Visibility Labels
+Use one label for every answer:
 
-### 1.1 Core Professional Identity
-- [ ] What is your primary job title/role?
-- [ ] What is your professional discipline? (e.g., Software Engineering, Data Science, Product Management, Design, DevOps)
-- [ ] How many years of professional experience do you have?
-- [ ] Are you currently employed, freelance, or self-employed?
-- [ ] What is your employment status? (Full-time, Part-time, Consulting, Startup founder, Retired, Student)
+- **public_safe** — can be used in public-facing outputs
+- **private** — can be remembered internally, not published
+- **sensitive** — store only if explicitly approved
+- **never_store_without_confirmation** — ask first every time
 
-### 1.2 Career Trajectory & Goals
-- [ ] What was your first professional role?
-- [ ] How has your career evolved? (Brief narrative)
-- [ ] What are your 1-year, 3-year, and 5-year career goals?
-- [ ] What's your dream role or ideal position?
-- [ ] Are you open to relocation or remote work?
-- [ ] What industries excite you most?
-- [ ] Would you like to transition into a different field? If yes, which?
+## Memory Priority Labels
+For each answer, optionally mark one:
 
-### 1.3 Professional Achievements
-- [ ] List your top 5 career accomplishments
-- [ ] Have you won any professional awards or recognition?
-- [ ] What projects are you most proud of?
-- [ ] Have you led teams? How many people?
-- [ ] What's your greatest professional failure and what did you learn?
+- **persistent** — long-term stable memory
+- **periodic** — should be revalidated occasionally
+- **ephemeral** — temporary and may expire
+- **do_not_store** — use once, then discard
 
-### 1.4 Business & Entrepreneurial Aspirations
-- [ ] Do you have your own business or startup?
-- [ ] If yes, what's the business model and stage? (Idea, MVP, Growth, Mature)
-- [ ] Are you interested in starting a business?
-- [ ] What problem would your ideal business solve?
-- [ ] Do you invest in other businesses or projects?
-- [ ] What's your financial goal for the next 5 years?
-- [ ] Are you interested in passive income streams?
+## Instruction Policy
+When answering or remembering anything:
+1. Follow direct user instructions first
+2. Prefer explicit stored preferences second
+3. Use verified primary sources third
+4. Ask when uncertain
+5. Do not infer sensitive details
+6. Default to privacy when ambiguous
 
 ---
 
-## SECTION 2: TECHNICAL SKILLS & EXPERTISE
+# SECTION 0: AGENT MEMORY & INSTRUCTION PREFERENCES
 
-### 2.1 Programming & Development
-- [ ] Primary programming languages (rank top 5):
-  1. ___________
-  2. ___________
-  3. ___________
-  4. ___________
-  5. ___________
-- [ ] Years of experience with each?
-- [ ] Proficiency level: Beginner / Intermediate / Advanced / Expert
-- [ ] Frameworks & libraries you specialize in?
-- [ ] Frontend technologies? (React, Vue, Angular, Svelte, etc.)
-- [ ] Backend technologies? (Node.js, Django, Flask, Spring, etc.)
-- [ ] Mobile development? (iOS, Android, React Native, Flutter)
-- [ ] Game development experience?
+### 0.1 What should agents always remember about you?
+- What are your stable identity facts?
+- What preferences should never be forgotten?
+- What communication style do you prefer?
+- What tone should agents use with you?
+- What output format do you prefer?
+- What level of detail do you want by default?
 
-### 2.2 Data & AI/ML
-- [ ] Machine Learning experience level? (None / Beginner / Intermediate / Advanced)
-- [ ] AI/LLM familiarity? (GPT, Claude, LLMs, prompt engineering)
-- [ ] Data Science tools? (Python data stack, R, SQL, Spark)
-- [ ] Big data experience? (Hadoop, Spark, Kafka)
-- [ ] Data visualization tools? (D3.js, Tableau, Power BI)
+### 0.2 What should agents never assume about you?
+- Which facts must never be inferred?
+- Which topics require asking first?
+- Which categories should be treated as private by default?
 
-### 2.3 Infrastructure & DevOps
-- [ ] Cloud platforms? (AWS, GCP, Azure, Heroku, DigitalOcean)
-- [ ] Containerization? (Docker, Kubernetes, Podman)
-- [ ] CI/CD experience? (GitHub Actions, Jenkins, GitLab CI)
-- [ ] Infrastructure as Code? (Terraform, CloudFormation, Ansible)
-- [ ] Monitoring & logging? (Prometheus, ELK, DataDog, New Relic)
-- [ ] Database expertise? (SQL, NoSQL, GraphQL, Redis)
+### 0.3 Instruction hierarchy
+- If instructions conflict, which should win?
+- Should newer instructions override older ones?
+- Should agents ask before storing anything sensitive?
+- Should agents preserve raw evidence or only final conclusions?
 
-### 2.4 Security & Architecture
-- [ ] Application security experience?
-- [ ] Cloud security certifications?
-- [ ] System design experience?
-- [ ] Microservices architecture?
-- [ ] API design experience? (REST, GraphQL, gRPC)
-- [ ] Have you conducted security audits?
-
-### 2.5 Emerging Technologies
-- [ ] Blockchain/Web3 experience?
-- [ ] IoT/Embedded systems?
-- [ ] AR/VR development?
-- [ ] Quantum computing interest?
-- [ ] Edge computing experience?
-
-### 2.6 Non-Programming Technical Skills
-- [ ] UI/UX Design experience?
-- [ ] Product management background?
-- [ ] Technical writing/documentation?
-- [ ] DevTools expertise?
-- [ ] System administration?
-- [ ] Network engineering?
+### 0.4 Memory handling
+- What kinds of facts are safe to store long-term?
+- What kinds of facts should expire?
+- What should never be stored?
+- Should memory entries include timestamps?
+- Should agents surface conflicts for review?
 
 ---
 
-## SECTION 3: PROFESSIONAL EXPERTISE & DOMAINS
+# SECTION 1: IDENTITY & CANONICAL INFORMATION
 
-### 3.1 Industry Experience
-- [ ] Which industries have you worked in? (Finance, Healthcare, E-commerce, SaaS, etc.)
-- [ ] Which industries fascinate you?
-- [ ] Which industries would you like to avoid?
-- [ ] Domain expertise? (Finance, Healthcare, Legal tech, EdTech, etc.)
+### 1.1 Canonical identity
+- Full name:
+- Preferred display name:
+- Username/handles:
+- Preferred pronouns:
+- Preferred title:
+- Location granularity you are comfortable sharing:
+  - country
+  - region
+  - city
+  - none
 
-### 3.2 Problem-Solving Strengths
-- [ ] What types of problems do you solve best?
-- [ ] Are you a generalist or specialist?
-- [ ] Favorite problem domains?
-- [ ] Types of challenges that energize you?
+### 1.2 Canonical references
+- Primary website:
+- Primary GitHub:
+- Primary LinkedIn:
+- Primary X/Twitter:
+- Other canonical public profiles:
+- Which profile should be treated as source of truth?
 
-### 3.3 Professional Interests
-- [ ] Open-source contribution interests?
-- [ ] Research interests?
-- [ ] Are you interested in speaking at conferences?
-- [ ] Would you write technical articles/blogs?
-- [ ] Mentoring interests? (Teaching others, being mentored)
-- [ ] Community involvement? (Meetups, user groups, hackathons)
-
----
-
-## SECTION 4: EDUCATION & FORMAL LEARNING
-
-### 4.1 Formal Education
-- [ ] Highest degree earned? (High School / Associate / Bachelor / Master / PhD)
-- [ ] Field of study?
-- [ ] University/Institution?
-- [ ] Graduation year?
-- [ ] GPA? (If relevant)
-- [ ] Relevant coursework or specializations?
-
-### 4.2 Certifications & Credentials
-- [ ] Professional certifications held? (AWS, Azure, GCP, Kubernetes, Security+, etc.)
-- [ ] Any in progress?
-- [ ] Bootcamps or intensive courses completed?
-
-### 4.3 Learning Style & Preferences
-- [ ] How do you prefer to learn? (Courses, books, hands-on projects, mentoring, etc.)
-- [ ] Favorite learning platforms? (Udemy, Coursera, Pluralsight, etc.)
-- [ ] Books that influenced you?
-- [ ] Learning goal for 2024-2025?
+### 1.3 Public-facing bio
+- Short bio:
+- Long bio:
+- Professional tagline:
+- Keywords that describe you:
+- Tone of your public profile:
 
 ---
 
-## SECTION 5: PROJECT PORTFOLIO & WORK SAMPLES
+# SECTION 2: PROFESSIONAL IDENTITY & CAREER
 
-### 5.1 Featured Projects
-- [ ] Project Name: ___________
-  - Description: ___________
-  - Technologies used: ___________
-  - Impact/Results: ___________
-  - GitHub link: ___________
-  - Live demo: ___________
+### 2.1 Core professional identity
+- Primary role:
+- Professional discipline:
+- Years of experience:
+- Employment status:
+- Employment type:
+- Current focus areas:
 
-- [ ] Project Name: ___________
-  - Description: ___________
-  - Technologies used: ___________
-  - Impact/Results: ___________
-  - GitHub link: ___________
-  - Live demo: ___________
+### 2.2 Career trajectory
+- First professional role:
+- Career evolution summary:
+- 1-year career goal:
+- 3-year career goal:
+- 5-year career goal:
+- Dream role:
+- Industries that excite you:
+- Industries to avoid:
+- Open to relocation or remote work?
 
-- [ ] Project Name: ___________
-  - Description: ___________
-  - Technologies used: ___________
-  - Impact/Results: ___________
-  - GitHub link: ___________
-  - Live demo: ___________
+### 2.3 Professional achievements
+- Top accomplishments:
+- Awards or recognition:
+- Projects you are proud of:
+- Team leadership experience:
+- Biggest professional failure and lesson learned:
 
-### 5.2 Open Source Contributions
-- [ ] Major open-source projects you've contributed to?
-- [ ] Number of repositories you've contributed to?
-- [ ] Most impactful contribution?
-- [ ] Maintained any open-source projects?
-- [ ] Contributions this year?
-
-### 5.3 Work Samples & Portfolio
-- [ ] Portfolio website URL?
-- [ ] Blog URL?
-- [ ] Medium profile?
-- [ ] Dev.to profile?
-- [ ] Any published papers or research?
-
----
-
-## SECTION 6: PERSONAL DEVELOPMENT & SOFT SKILLS
-
-### 6.1 Core Values
-- [ ] What are your top 5 core values? (List them)
-  1. ___________
-  2. ___________
-  3. ___________
-  4. ___________
-  5. ___________
-
-### 6.2 Leadership & Collaboration
-- [ ] Leadership style? (Authoritative, Collaborative, Delegative, Laissez-faire, Servant)
-- [ ] Team management experience?
-- [ ] Conflict resolution approach?
-- [ ] Cross-functional collaboration experience?
-- [ ] Communication strength areas?
-- [ ] Areas for growth?
-
-### 6.3 Personal Strengths (Soft Skills)
-- [ ] Top 5 soft skills?
-  1. ___________
-  2. ___________
-  3. ___________
-  4. ___________
-  5. ___________
-
-- [ ] Personality type? (MBTI, Enneagram, StrengthsFinder, etc.)
-- [ ] Work style? (Detail-oriented, Big picture, Deadline-driven, Process-driven)
-- [ ] Decision-making style?
-
-### 6.4 Work-Life Balance & Wellness
-- [ ] Ideal work-life balance?
-- [ ] How do you manage stress?
-- [ ] Exercise/fitness routine?
-- [ ] Meditation or mindfulness practice?
-- [ ] Work location preference? (Office, Remote, Hybrid)
-- [ ] Peak productivity hours?
-- [ ] Work environment preferences? (Solo, team, coffee shop, etc.)
+### 2.4 Business and entrepreneurial interests
+- Do you run a business or startup?
+- Business model and stage:
+- Interested in starting a business?
+- Problem your ideal business would solve:
+- Interest in investing?
+- 5-year financial goal:
+- Passive income interest?
 
 ---
 
-## SECTION 7: CREATIVITY & INNOVATION
+# SECTION 3: TECHNICAL SKILLS & EXPERTISE
 
-### 7.1 Creative Pursuits
-- [ ] Do you have creative hobbies? (Art, music, writing, design, etc.)
-- [ ] How often do you pursue them?
-- [ ] Have you created any artistic work you're proud of?
-- [ ] Do you consider yourself creative? (1-10 scale)
-- [ ] Innovation comfort level? (1-10 scale)
+### 3.1 Programming & development
+- Primary languages:
+- Years of experience per language:
+- Proficiency per language:
+- Frameworks and libraries:
+- Frontend technologies:
+- Backend technologies:
+- Mobile technologies:
+- Game development experience?
 
-### 7.2 Innovation Interests
-- [ ] What emerging technologies excite you most?
-- [ ] Have you pioneered any new approaches or methodologies?
-- [ ] Patent applications or intellectual property?
-- [ ] Side projects or experiments currently running?
-- [ ] Hackathon participation? (How many, any wins?)
+### 3.2 Data, AI & ML
+- Machine learning level:
+- AI / LLM familiarity:
+- Prompt engineering experience:
+- Data science tools:
+- Big data experience:
+- Data visualization tools:
 
-### 7.3 Thought Leadership
-- [ ] Do you share your ideas publicly?
-- [ ] Speaking experience? (Conferences, meetups, podcasts)
-- [ ] Blog post frequency?
-- [ ] Newsletter? (If yes, topic and subscriber count)
-- [ ] Twitter/X following focused on tech/professional topics?
+### 3.3 Infrastructure & DevOps
+- Cloud platforms:
+- Containerization:
+- CI/CD tools:
+- Infrastructure as code:
+- Monitoring/logging tools:
+- Database expertise:
 
----
+### 3.4 Security & architecture
+- Application security experience:
+- Cloud security certifications:
+- System design experience:
+- Microservices experience:
+- API design experience:
+- Security audits experience:
 
-## SECTION 8: SPIRITUAL & PHILOSOPHICAL BELIEFS
+### 3.5 Emerging technologies
+- Blockchain/Web3:
+- IoT / embedded systems:
+- AR / VR:
+- Quantum computing interest:
+- Edge computing:
 
-### 8.1 Spiritual Identity
-- [ ] Religious or spiritual background?
-- [ ] Current spiritual practice or beliefs?
-- [ ] Level of active practice? (Daily, Weekly, Monthly, Rarely, None)
-- [ ] How do your beliefs influence your work/career?
-- [ ] Any spiritual traditions you follow?
-
-### 8.2 Life Philosophy & Purpose
-- [ ] What gives your life meaning?
-- [ ] What's your personal purpose statement?
-- [ ] What do you want to be remembered for?
-- [ ] How do you define success?
-- [ ] What are your non-negotiable life principles?
-
-### 8.3 Ethical Stance
-- [ ] What ethical principles guide your work?
-- [ ] Tech ethics perspectives? (AI ethics, privacy, data rights, etc.)
-- [ ] Social responsibility commitments?
-- [ ] Causes you deeply care about?
-- [ ] Would you work on ethically questionable projects? (Under what conditions?)
-
-### 8.4 Mindset & Growth
-- [ ] Growth mindset level? (Strongly fixed → Strongly growth)
-- [ ] Attitude toward failure?
-- [ ] How do you handle criticism?
-- [ ] Beliefs about success?
-- [ ] Risk tolerance? (Low → High)
+### 3.6 Non-programming technical skills
+- UI/UX design:
+- Product management:
+- Technical writing:
+- DevTools:
+- System administration:
+- Network engineering:
 
 ---
 
-## SECTION 9: SOCIAL & COMMUNITY
+# SECTION 4: PROJECTS & PORTFOLIO
 
-### 9.1 Social Presence & Networks
-- [ ] Active social platforms? (Twitter, LinkedIn, Instagram, TikTok, Reddit, etc.)
-- [ ] Followers/engagement metrics?
-- [ ] Primary audience? (Peers, followers, industry, public)
-- [ ] Content themes? (Tech, personal brand, thought leadership, lifestyle, etc.)
+### 4.1 Featured projects
+For each project:
+- Project name:
+- Description:
+- Technologies used:
+- Impact / results:
+- GitHub link:
+- Demo link:
+- Visibility label:
+- Memory priority:
 
-### 9.2 Networking & Relationships
-- [ ] Networking comfort level? (1-10)
-- [ ] Professional networks/groups you're active in?
-- [ ] Mentors or advisors you follow?
-- [ ] People you'd like to collaborate with?
-- [ ] Industry events you attend regularly?
+### 4.2 Open source
+- Major open-source projects contributed to:
+- Number of repos contributed to:
+- Most impactful contribution:
+- Maintained projects:
+- Contributions this year:
 
-### 9.3 Community Involvement
-- [ ] Volunteer experience?
-- [ ] Mentoring others? (Formal or informal)
-- [ ] Contributions to local/online communities?
-- [ ] Organizing events or groups?
-- [ ] Social causes you're passionate about?
-
-### 9.4 Collaboration Preferences
-- [ ] Ideal collaboration model? (Remote, in-person, hybrid)
-- [ ] Team size preference?
-- [ ] Collaboration challenges or preferences?
-- [ ] Available time for community work/volunteering?
-
----
-
-## SECTION 10: PERSONAL INTERESTS & LIFESTYLE
-
-### 10.1 Hobbies & Interests
-- [ ] List your top 5 hobbies/interests:
-  1. ___________
-  2. ___________
-  3. ___________
-  4. ___________
-  5. ___________
-
-- [ ] Time spent on each per week?
-- [ ] Any competitive activities?
-- [ ] Learning hobbies? (Languages, instruments, sports, etc.)
-- [ ] Travel interests?
-
-### 10.2 Entertainment & Culture
-- [ ] Favorite movies/shows? (Top 5)
-- [ ] Music preferences? (Genres, artists)
-- [ ] Books that shaped you? (Top 5)
-- [ ] Podcasts you listen to?
-- [ ] Gaming? (Yes/No, casual/hardcore, genres)
-- [ ] Sports interest? (Fan, player, both)
-
-### 10.3 Lifestyle Preferences
-- [ ] Introvert/Extrovert balance?
-- [ ] Morning person or night owl?
-- [ ] Urban, suburban, or rural preference?
-- [ ] Climate preference?
-- [ ] Dietary preferences or restrictions?
-- [ ] Pet owner? (Type, number)
-- [ ] Family status? (Single, partnered, married, children, etc.) — Only share if comfortable
-
-### 10.4 Goals & Aspirations (Non-Work)
-- [ ] Travel bucket list?
-- [ ] Adventure goals? (Skydiving, climbing, etc.)
-- [ ] Health goals?
-- [ ] Financial independence goal?
-- [ ] Dream lifestyle?
-- [ ] Legacy you want to leave?
+### 4.3 Work samples
+- Portfolio website:
+- Blog:
+- Medium:
+- Dev.to:
+- Papers / research:
+- Talks / recordings:
+- Case studies:
 
 ---
 
-## SECTION 11: FINANCIAL & BUSINESS ACUMEN
+# SECTION 5: EDUCATION & LEARNING
 
-### 11.1 Financial Situation & Goals
-- [ ] Current financial situation? (Comfortable, stable, struggling, uncertain)
-- [ ] Financial independence goal timeline?
-- [ ] Savings rate/investment approach?
-- [ ] Side income projects?
-- [ ] Desired annual income?
-- [ ] Salary history and current rate? (If comfortable sharing)
+### 5.1 Formal education
+- Highest degree:
+- School / institution:
+- Field of study:
+- Graduation year:
+- GPA (optional):
+- Relevant coursework:
+- Honors / awards:
+- Clubs / activities:
+- Sports / athletics during school:
 
-### 11.2 Business & Entrepreneurial Mindset
-- [ ] Business experience? (Founder, co-founder, investor, advisor)
-- [ ] Entrepreneurial mindset level? (1-10)
-- [ ] Risk tolerance for business ventures?
-- [ ] Business ideas you're exploring?
-- [ ] Interested in angel investing or venture capital?
-- [ ] Economics or finance knowledge level?
+### 5.2 Certifications
+- Certifications held:
+- Certifications in progress:
+- Bootcamps / intensive programs:
 
-### 11.3 Monetization Interests
-- [ ] Interest in monetizing skills or projects?
-- [ ] Product development interest?
-- [ ] Consulting interest?
-- [ ] Content monetization? (YouTube, Patreon, etc.)
-- [ ] SaaS product interest?
-- [ ] Freelance rate or desired rate?
-
----
-
-## SECTION 12: VISIBILITY & PERSONAL BRAND
-
-### 12.1 Brand Identity
-- [ ] How do you want to be known?
-- [ ] Your professional tagline or elevator pitch?
-- [ ] Key differentiators or unique value proposition?
-- [ ] Brand colors or visual identity preferences?
-- [ ] Personal brand keywords (3-5)?
-
-### 12.2 Online Presence
-- [ ] Current reputation or brand perception? (Self-assessment)
-- [ ] Presence on major platforms? (GitHub, LinkedIn, Twitter, etc.)
-- [ ] GitHub stats you're proud of?
-- [ ] Online content you've created?
-- [ ] Visibility goals for next year?
-
-### 12.3 Media & Press
-- [ ] Mentioned in press or articles?
-- [ ] Podcast appearances?
-- [ ] Conference speaking history?
-- [ ] Interview appearances?
-- [ ] Media training or PR experience?
+### 5.3 Learning style
+- Preferred learning style:
+- Favorite platforms:
+- Books that influenced you:
+- Learning goals this year:
+- How agents should support your learning:
 
 ---
 
-## SECTION 13: TECHNICAL INTERESTS & OPINIONS
+# SECTION 6: VALUES, STYLE & SOFT SKILLS
 
-### 13.1 Technology Preferences
-- [ ] Favorite programming paradigm? (OOP, Functional, Procedural, etc.)
-- [ ] Code style philosophy?
-- [ ] Testing approach? (TDD, BDD, manual, etc.)
-- [ ] Documentation philosophy?
-- [ ] DevOps vs Operations approach?
-- [ ] Monolith vs Microservices philosophy?
+### 6.1 Core values
+- Top 5 values:
+  1.
+  2.
+  3.
+  4.
+  5.
 
-### 13.2 Technology Opinions
-- [ ] Strongest tech opinions? (List 3-5)
-- [ ] Technologies you love?
-- [ ] Technologies you dislike?
-- [ ] Technology predictions for next 5 years?
-- [ ] Emerging tech you're skeptical about?
+### 6.2 Leadership and collaboration
+- Leadership style:
+- Team management experience:
+- Conflict resolution style:
+- Collaboration preferences:
+- Communication strengths:
+- Areas for growth:
 
-### 13.3 Industry Observations
-- [ ] State of tech industry? (Observations, concerns, opportunities)
-- [ ] Future of your field?
-- [ ] Tech industry diversity & inclusion thoughts?
-- [ ] Remote work impact?
-- [ ] Open source sustainability views?
+### 6.3 Soft skills
+- Top 5 soft skills:
+  1.
+  2.
+  3.
+  4.
+  5.
+- Work style:
+- Decision-making style:
+- Personality type (optional):
 
----
-
-## SECTION 14: ASPIRATIONS & FUTURE VISION
-
-### 14.1 Short-term Goals (1 Year)
-- [ ] Career goal?
-- [ ] Skill development goal?
-- [ ] Project goal?
-- [ ] Community/impact goal?
-- [ ] Personal goal?
-- [ ] Financial goal?
-
-### 14.2 Medium-term Goals (3 Years)
-- [ ] Career milestone?
-- [ ] Business goal?
-- [ ] Expertise level?
-- [ ] Lifestyle change?
-- [ ] Impact you want to have?
-
-### 14.3 Long-term Vision (5-10 Years)
-- [ ] Ideal role or position?
-- [ ] Business aspirations?
-- [ ] Industry leadership?
-- [ ] Personal fulfillment vision?
-- [ ] Legacy goals?
-
-### 14.4 Big Hairy Audacious Goals (10+ Years)
-- [ ] What would be your BHAG?
-- [ ] Moonshot project idea?
-- [ ] Industry transformation you'd like to lead?
-- [ ] Personal transformation?
-- [ ] Impact you want to leave?
+### 6.4 Work-life balance
+- Ideal work-life balance:
+- Stress management:
+- Peak productivity hours:
+- Work environment preference:
+- Office / remote / hybrid preference:
 
 ---
 
-## SECTION 15: UNIQUE & MISCELLANEOUS
+# SECTION 7: CREATIVITY & INNOVATION
 
-### 15.1 Unique Attributes
-- [ ] What makes you different/unique?
-- [ ] Unconventional background or journey?
-- [ ] Unexpected skills or talents?
-- [ ] Overcoming challenges or adversity?
-- [ ] Unique perspective you bring?
+### 7.1 Creative pursuits
+- Creative hobbies:
+- How often you do them:
+- Artistic work you are proud of:
+- Creativity rating:
+- Innovation comfort level:
 
-### 15.2 Interests Outside Tech
-- [ ] How do you spend free time?
-- [ ] Volunteer work?
-- [ ] Sports or physical activities?
-- [ ] Artistic pursuits?
-- [ ] Intellectual curiosity areas?
+### 7.2 Innovation interests
+- Emerging technologies that excite you:
+- New methods or approaches you have pioneered:
+- Patents / IP:
+- Side projects / experiments:
+- Hackathon participation:
 
-### 15.3 Personality & Quirks
-- [ ] Fun fact about yourself?
-- [ ] Quirk or hobby others might find surprising?
-- [ ] Sense of humor style?
-- [ ] Pet peeve?
-- [ ] Thing you're weirdly passionate about?
-
-### 15.4 Anything Else?
-- [ ] Important information not covered above?
-- [ ] Stories you'd like to share?
-- [ ] Achievements not yet mentioned?
-- [ ] Anything you'd like on your profile?
-- [ ] Any topics to avoid or sensitive areas?
+### 7.3 Thought leadership
+- Public idea sharing:
+- Speaking experience:
+- Blog frequency:
+- Newsletter:
+- Social following focused on professional topics:
 
 ---
 
-## SUMMARY & REFLECTION
+# SECTION 8: BELIEFS & PHILOSOPHY
 
-### 16.1 Personal Elevator Pitch
-- [ ] In 2-3 sentences, who are you and what do you do?
+### 8.1 Spiritual / philosophical background
+- Spiritual or religious background:
+- Current practice / beliefs:
+- Practice frequency:
+- Influence on work / life:
+- Traditions followed:
 
-### 16.2 Profile Focus Areas
-- [ ] What should your GitHub profile emphasize?
-- [ ] What's most important to communicate about yourself?
-- [ ] Tone for your profile? (Formal, casual, quirky, inspirational, etc.)
+### 8.2 Life philosophy
+- What gives your life meaning?
+- Purpose statement:
+- How do you define success?
+- What do you want to be remembered for?
+- Non-negotiable principles:
 
-### 16.3 Call to Action
-- [ ] What do you want people to do after visiting your profile?
-  - [ ] Hire me
-  - [ ] Collaborate with me
-  - [ ] Learn from me
-  - [ ] Invest in my projects
-  - [ ] Follow my work
-  - [ ] Contact me
-  - [ ] Other: ___________
+### 8.3 Ethics & responsibility
+- Ethical principles guiding your work:
+- Tech ethics views:
+- Social responsibility commitments:
+- Causes you care about:
+- Projects you would avoid?
 
-### 16.4 Final Notes
-- [ ] Any final thoughts or information?
+### 8.4 Mindset
+- Growth mindset level:
+- Attitude toward failure:
+- How you handle criticism:
+- Beliefs about success:
+- Risk tolerance:
 
 ---
 
-## SUBMISSION INSTRUCTIONS
+# SECTION 9: SOCIAL, COMMUNITY & NETWORKS
 
-**Please answer as many questions as you're comfortable sharing.** You don't need to answer every single question—focus on ones that are relevant to your profile and goals. Your honest, detailed responses will help create a truly personalized and comprehensive README and personal brand strategy.
+### 9.1 Social presence
+- Active platforms:
+- Audience:
+- Content themes:
+- Engagement style:
 
-**Format:**
-- Copy this questionnaire
-- Fill in your responses (keep them concise or detailed as you prefer)
-- Share back with me
+### 9.2 Networking
+- Networking comfort level:
+- Professional groups:
+- Mentors / advisors:
+- Collaboration interests:
+- Events you attend:
 
-The more detail you provide, the richer and more authentic your profile will be! 🚀
+### 9.3 Community involvement
+- Volunteer experience:
+- Mentoring:
+- Community contributions:
+- Organizing experience:
+- Social causes:
+
+### 9.4 Clubs, groups, memberships
+- Clubs you belong to:
+- Private clubs or memberships:
+- Online communities:
+- Professional associations:
+- Alumni groups:
+- Sports leagues:
+- Faith/community groups:
+
+For each, mark:
+- visibility label
+- memory priority
+- whether agents may mention it publicly
+
+---
+
+# SECTION 10: HEALTH, FITNESS & WELLNESS
+
+### 10.1 Health priorities
+- Health goals:
+- Wellness priorities:
+- Energy patterns:
+- Health constraints or limitations you want remembered:
+- Information that must remain private:
+
+### 10.2 Fitness and exercise
+- Activity level:
+- Exercise preferences:
+- Sports played:
+- Sports followed:
+- Training style:
+- Recovery habits:
+
+### 10.3 Nutrition and diet
+- Dietary preferences:
+- Dietary restrictions:
+- Foods to prefer:
+- Foods to avoid:
+- Foods that should never be suggested:
+
+### 10.4 Medications and health handling
+- Do you want agents to remember medication names?
+- Should agents remember supplements?
+- Should agents remember allergies / intolerances?
+- Should agents remember dosage or usage context?
+- Which health details require confirmation before storing?
+
+Use `sensitive` or `never_store_without_confirmation` by default for this section.
+
+---
+
+# SECTION 11: PERSONAL LIFE & RELATIONSHIPS
+
+### 11.1 Relationship status
+- Current relationship status:
+- Relationship goals:
+- Relationship style preferences:
+- Romantic preferences:
+- Boundaries:
+- What matters most in a partner?
+
+### 11.2 Family context
+- Family responsibilities:
+- Children / dependents:
+- Caregiving responsibilities:
+- Co-parenting considerations:
+- Family topics that may be remembered:
+- Family topics that must remain private:
+
+### 11.3 Personal support
+- What support do you value most?
+- Communication expectations in close relationships:
+- Conflict style in personal relationships:
+- Privacy expectations in relationships:
+
+---
+
+# SECTION 12: LIFESTYLE, HOME & DAILY LIVING
+
+### 12.1 Daily life patterns
+- Morning / evening routine:
+- Productivity habits:
+- Social energy pattern:
+- Home environment preferences:
+- Travel frequency:
+
+### 12.2 Home preferences
+- Living environment preference:
+- Noise / quiet preferences:
+- Organization style:
+- Household routines:
+- Practical preferences agents should remember:
+
+### 12.3 Clothing, fit & style
+- Clothing size(s):
+- Shoe size:
+- Fit preferences:
+- Favorite brands:
+- Colors you like:
+- Colors you avoid:
+- Style preferences:
+- Clothing items you always want / never want:
+- Visibility label:
+- Memory priority:
+
+---
+
+# SECTION 13: FOOD, GROCERIES & DINING
+
+### 13.1 Food preferences
+- Favorite cuisines:
+- Favorite foods:
+- Foods you dislike:
+- Comfort foods:
+- Snack preferences:
+- Favorite meals:
+
+### 13.2 Dietary habits
+- Dietary pattern:
+- Restrictions:
+- Allergies / intolerances:
+- Foods to avoid:
+- Foods to always stock:
+- Foods never to suggest:
+
+### 13.3 Grocery shopping
+- Preferred grocery stores:
+- Budget preference:
+- Store brands vs premium preference:
+- Online delivery preference:
+- Recurring grocery list:
+- Pantry staples:
+- Fridge staples:
+- Household essentials:
+
+### 13.4 Restaurants & dining
+- Favorite restaurants:
+- Preferred cuisines when dining out:
+- Frequent dining spots:
+- Bars / cafes / dessert places:
+- Travel dining preferences:
+
+---
+
+# SECTION 14: GIFTS, WISHLISTS & SHOPPING
+
+### 14.1 Gift preferences
+- Gifts you love:
+- Gifts you dislike:
+- Experiences vs physical gifts:
+- Practical vs sentimental gifts:
+- Budget range for gifts:
+- Brands / stores you like:
+
+### 14.2 Wishlist
+- Items you want:
+- Items you plan to buy:
+- Things to avoid as gifts:
+- Occasions where gifts matter most:
+
+### 14.3 Shopping preferences
+- Favorite shopping categories:
+- Favorite stores:
+- Preferred online marketplaces:
+- Items to prioritize when shopping for you:
+
+---
+
+# SECTION 15: TRAVEL, VACATION & EXPERIENCES
+
+### 15.1 Travel preferences
+- Preferred travel style:
+- Travel frequency:
+- Climate preferences:
+- City / beach / nature / mountain preference:
+- Solo / partner / group travel preference:
+
+### 15.2 Vacation spots
+- Favorite vacation spots:
+- Dream destinations:
+- Places you return to often:
+- Places you want to avoid:
+- Travel experiences you love:
+
+### 15.3 Travel logistics
+- Preferred airlines / hotels / lodging types:
+- Packing preferences:
+- Trip planning style:
+- Travel comfort needs:
+- Time zone considerations:
+
+---
+
+# SECTION 16: SPORTS & PHYSICAL ACTIVITIES
+
+### 16.1 Sports participation
+- Sports you play:
+- Sports you follow:
+- Team or individual preference:
+- Competitive experience:
+- Athletic achievements:
+
+### 16.2 Training and recreation
+- Workout / training style:
+- Physical activities you enjoy:
+- Recreation preferences:
+- Favorite sports teams / leagues:
+- Clubs / leagues / rec groups:
+
+---
+
+# SECTION 17: FINANCES, BUSINESS & ACCOUNTS
+
+### 17.1 Financial overview
+- Financial goals:
+- Budgeting style:
+- Savings / investment preferences:
+- Financial independence timeline:
+- Financial topics agents may remember:
+
+### 17.2 Business and monetization
+- Business experience:
+- Entrepreneurial interests:
+- Consulting interest:
+- SaaS / product interest:
+- Content monetization interest:
+- Freelance / service pricing preferences:
+
+### 17.3 Accounts and platforms
+- Canonical account handles:
+- Preferred contact channels:
+- Public accounts:
+- Private accounts that should only be remembered internally:
+- Accounts that should never be stored:
+- Which accounts are source of truth?
+
+Do not include passwords, secret keys, or credentials.
+
+---
+
+# SECTION 18: BRAND, PUBLIC PRESENCE & AUTONOMY
+
+### 18.1 Brand identity
+- How do you want to be known?
+- Professional tagline:
+- Unique value proposition:
+- Brand keywords:
+- Visual identity preferences:
+
+### 18.2 Online presence
+- Platform presence:
+- GitHub stats you're proud of:
+- Content you have created:
+- Visibility goals:
+- Public-safe story you want told about you:
+
+### 18.3 Autonomy and agent action
+- What can agents do autonomously?
+- What should always require approval?
+- What actions may be taken on your behalf?
+- What must always be escalated to you?
+- What should agents never do without explicit permission?
+
+---
+
+# SECTION 19: FUTURE VISION & GOALS
+
+### 19.1 Short-term goals
+- 1-year career goal:
+- 1-year skill goal:
+- 1-year project goal:
+- 1-year personal goal:
+- 1-year financial goal:
+
+### 19.2 Medium-term goals
+- 3-year career milestone:
+- 3-year business goal:
+- 3-year expertise goal:
+- 3-year lifestyle goal:
+- 3-year impact goal:
+
+### 19.3 Long-term vision
+- 5–10 year ideal role:
+- 5–10 year business vision:
+- 5–10 year legacy goals:
+- What do you want your life to look like?
+- What should agents help optimize toward?
+
+### 19.4 Big goals
+- BHAG:
+- Moonshot project:
+- Transformation you want to lead:
+- Impact you want to leave:
+
+---
+
+# SECTION 20: UNIQUE & MISCELLANEOUS
+
+### 20.1 Unique attributes
+- What makes you different?
+- Unconventional background or journey?
+- Unexpected skills or talents?
+- Unique perspective you bring?
+
+### 20.2 Free time and interests
+- How do you spend free time?
+- Artistic pursuits:
+- Intellectual curiosity areas:
+- Hobbies:
+- Things you love learning about:
+
+### 20.3 Personality and quirks
+- Fun fact:
+- Quirk or hobby others find surprising:
+- Sense of humor style:
+- Pet peeves:
+- Weirdly passionate about:
+
+### 20.4 Anything else
+- Important information not covered above:
+- Stories you want remembered:
+- Achievements not yet mentioned:
+- Topics to avoid:
+- Final notes:
+
+---
+
+# SECTION 21: SUMMARY & REFLECTION
+
+### 21.1 Personal elevator pitch
+- In 2–3 sentences, who are you and what do you do?
+
+### 21.2 Profile focus
+- What should your profile emphasize?
+- What is most important to communicate?
+- What tone should your profile use?
+
+### 21.3 Call to action
+- Hire me
+- Collaborate with me
+- Learn from me
+- Invest in my projects
+- Follow my work
+- Contact me
+- Other:
+
+### 21.4 Final memory instructions
+- What should agents remember above all else?
+- What should agents forget quickly?
+- What should agents always confirm before acting on?
+- Any final instructions for memory or autonomy?
+
+---
+## SUBMISSION GUIDANCE
+
+- Answer only what you’re comfortable sharing.
+- Use visibility labels for every sensitive answer.
+- Mark memory priority where appropriate.
+- If a field is uncertain, leave it blank or mark it as `do_not_store`.
+- When in doubt, prefer privacy.
