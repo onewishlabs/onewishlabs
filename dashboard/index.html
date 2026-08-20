@@ -1,115 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
   <title>Agent System Dashboard</title>
   <style>
-    :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --green: #3fb950;
-      --yellow: #d29922;
-      --red: #f85149;
-      --blue: #58a6ff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 2rem; }
-    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-    .subtitle { color: var(--muted); font-size: 0.875rem; margin-bottom: 2rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
-    .card-title { font-size: 0.875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
-    .status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .dot-green  { background: var(--green); }
-    .dot-yellow { background: var(--yellow); }
-    .dot-red    { background: var(--red); }
-    .dot-grey   { background: var(--muted); }
-    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
-    .section-title { font-size: 1.1rem; margin: 2rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    #last-updated { color: var(--muted); font-size: 0.75rem; margin-top: 2rem; }
+    :root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--green:#3fb950;--yellow:#d29922;--red:#f85149;--blue:#58a6ff;--purple:#bc8cff;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:2rem;}
+    h1{font-size:1.5rem;margin-bottom:.25rem;}
+    .subtitle{color:var(--muted);font-size:.875rem;margin-bottom:2rem;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;}
+    .card-title{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem;}
+    .status{display:flex;align-items:center;gap:.5rem;font-size:.9rem;}
+    .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+    .dot-green{background:var(--green);}.dot-yellow{background:var(--yellow);}.dot-red{background:var(--red);}.dot-grey{background:var(--muted);}.dot-purple{background:var(--purple);}
+    .meta{font-size:.72rem;color:var(--muted);margin-top:.4rem;}
+    .section-title{font-size:1rem;margin:2rem 0 1rem;border-bottom:1px solid var(--border);padding-bottom:.5rem;color:var(--blue);}
+    a{color:var(--blue);text-decoration:none;}a:hover{text-decoration:underline;}
+    .badge{display:inline-block;font-size:.65rem;padding:1px 6px;border-radius:9px;border:1px solid var(--border);color:var(--muted);margin-left:.4rem;}
+    #last-updated{color:var(--muted);font-size:.72rem;margin-top:2rem;}
+    .acct-email{font-size:.72rem;color:var(--muted);}
   </style>
 </head>
 <body>
-
 <h1>🤖 Agent System Dashboard</h1>
-<p class="subtitle">GitHub Account &amp; Toolchain Synchronization — Live Status</p>
+<p class="subtitle">GitHub Account &amp; Toolchain Synchronization — Personal, Business &amp; Enterprise</p>
 
-<h2 class="section-title">Agent Workflows</h2>
-<div class="grid" id="agents-grid">
-  <!-- Populated by dashboard.js -->
-</div>
+<h2 class="section-title">👤 GitHub Accounts</h2>
+<div class="grid" id="accounts-grid"></div>
 
-<h2 class="section-title">Accounts</h2>
-<div class="grid" id="accounts-grid">
-  <!-- Populated by dashboard.js -->
-</div>
+<h2 class="section-title">🤖 Agent Workflows</h2>
+<div class="grid" id="agents-grid"></div>
+
+<h2 class="section-title">🔌 Platform Connections</h2>
+<div class="grid" id="platforms-grid"></div>
+
+<h2 class="section-title">📦 Ingest Pipeline</h2>
+<div class="grid" id="ingest-grid"></div>
 
 <p id="last-updated"></p>
 
 <script>
-const WORKFLOWS = [
-  { id: "orchestrator", name: "Orchestrator", file: "orchestrator.yml" },
-  { id: "account-config", name: "Account Config", file: "account-config.yml" },
-  { id: "ide-sync", name: "IDE Sync", file: "ide-sync.yml" },
-  { id: "llm-wiring", name: "LLM Wiring", file: "llm-wiring.yml" },
-  { id: "data-store", name: "Data Store", file: "data-store.yml" },
-  { id: "secret-audit", name: "Secret Audit", file: "secret-audit.yml" },
-  { id: "readme-generator", name: "README Generator", file: "readme-generator.yml" },
-  { id: "drift-detection", name: "Drift Detection", file: "drift-detection.yml" },
+const REPO = "https://github.com/onewishlabs/onewishlabs";
+
+const ACCOUNTS = [
+  {name:"Personal (iCloud)", email:"rbailey.713@icloud.com", type:"personal", ide:"Cursor", llms:["Copilot","ChatGPT Pro","Claude","Codex","Grok","Gemini"]},
+  {name:"Gmail 713", email:"713rbailey@gmail.com", type:"personal", ide:"VS Code", llms:["Gemini Pro","ChatGPT","Copilot"]},
+  {name:"Connected AI Ventures", email:"connectedaiventures@gmail.com", type:"org", ide:"Cursor", llms:["Gemini","Grok","Claude","Copilot","Manus"]},
+  {name:"Power Connection", email:"rbailey@powerconnection.com", type:"enterprise", ide:"VS Code", llms:["M365 Copilot","GPT-4o","Gemini","Grok","Foundry"]},
+  {name:"Connected Energy Services", email:"rbailey@connectedenergyservices.com", type:"enterprise", ide:"Cursor", llms:["Copilot","GPT-4o","Claude","Grok","Gemini"]},
+  {name:"xAI / X Power Connection", email:"x@powerconnection.com", type:"enterprise", ide:"Cursor", llms:["Grok 4 Personal","Grok 4 Business","Voice","Video","Terminal"]},
 ];
 
-function renderCard(title, statusLabel, dotClass, meta, link) {
-  return `
-    <div class="card">
-      <div class="card-title">${title}</div>
-      <div class="status">
-        <span class="dot ${dotClass}"></span>
-        <span>${statusLabel}</span>
-        ${link ? `<a href="${link}" style="margin-left:auto;font-size:0.75rem;">View →</a>` : ""}
-      </div>
-      ${meta ? `<div class="meta">${meta}</div>` : ""}
-    </div>
-  `;
+const WORKFLOWS = [
+  {name:"Orchestrator", file:"orchestrator.yml", desc:"Master coordinator"},
+  {name:"Secret Audit", file:"secret-audit.yml", desc:"Weekly + on-demand"},
+  {name:"Account Config", file:"account-config.yml", desc:"Profile + pinned repos"},
+  {name:"IDE Sync", file:"ide-sync.yml", desc:"VS Code, Cursor, JetBrains"},
+  {name:"LLM Wiring", file:"llm-wiring.yml", desc:"All LLM endpoints"},
+  {name:"Data Store", file:"data-store.yml", desc:"Supabase, Postgres, Redis"},
+  {name:"Microsoft Wiring", file:"microsoft-wiring.yml", desc:"M365, Graph, Copilot Studio"},
+  {name:"Google Wiring", file:"google-wiring.yml", desc:"Workspace, Gemini, Cloud"},
+  {name:"xAI Wiring", file:"xai-wiring.yml", desc:"Grok, Voice, Video, Terminal"},
+  {name:"Platform Wiring", file:"platform-wiring.yml", desc:"Manus, Perplexity, Meta, Replit, AntiGravity"},
+  {name:"README Generator", file:"readme-generator.yml", desc:"Per-account profile READMEs"},
+  {name:"Drift Detection", file:"drift-detection.yml", desc:"Nightly config drift check"},
+  {name:"Desktop Ingest", file:"desktop-ingest.yml", desc:"150GB dev file pipeline"},
+];
+
+const PLATFORMS = [
+  {name:"GitHub Copilot (Individual)", cat:"AI", status:"configure"},
+  {name:"GitHub Copilot (Business)", cat:"AI", status:"configure"},
+  {name:"ChatGPT Pro", cat:"OpenAI", status:"configure"},
+  {name:"Codex CLI", cat:"OpenAI", status:"configure"},
+  {name:"Claude Sonnet", cat:"Anthropic", status:"configure"},
+  {name:"Gemini Pro (Personal)", cat:"Google", status:"configure"},
+  {name:"Gemini Pro (Business)", cat:"Google", status:"configure"},
+  {name:"Grok 4 Personal", cat:"xAI", status:"configure"},
+  {name:"Grok 4 Business", cat:"xAI", status:"configure"},
+  {name:"xAI Terminal Coding", cat:"xAI", status:"configure"},
+  {name:"xAI Voice Agent", cat:"xAI", status:"configure"},
+  {name:"xAI Video & Photo", cat:"xAI", status:"configure"},
+  {name:"M365 Copilot Business", cat:"Microsoft", status:"configure"},
+  {name:"MS Personal Copilot", cat:"Microsoft", status:"configure"},
+  {name:"Copilot Studio / Foundry", cat:"Microsoft", status:"configure"},
+  {name:"Microsoft Graph API", cat:"Microsoft", status:"configure"},
+  {name:"Power Apps / Power Platform", cat:"Microsoft", status:"configure"},
+  {name:"Manus AI", cat:"AI Agent", status:"configure"},
+  {name:"Perplexity (Web + Computer)", cat:"AI Agent", status:"configure"},
+  {name:"Meta AI (Llama)", cat:"AI Agent", status:"configure"},
+  {name:"Replit + AI", cat:"Dev", status:"configure"},
+  {name:"AntiGravity IDE + AI", cat:"Dev", status:"configure"},
+  {name:"NetZero Lending.io", cat:"Fintech", status:"configure"},
+  {name:"Supabase", cat:"Database", status:"configure"},
+  {name:"Google Cloud Platform", cat:"Google", status:"configure"},
+  {name:"Google Workspace Admin", cat:"Google", status:"configure"},
+];
+
+const INGEST = [
+  {name:"Scan Phase", desc:"Walk ~/Desktop/dev_files, build manifest", local:true},
+  {name:"Triage Phase", desc:"Classify: keep / refactor / archive / delete", local:false},
+  {name:"Sort Phase", desc:"Assign files to GitHub repos by pattern", local:false},
+  {name:"Report Phase", desc:"Generate Markdown summary", local:false},
+  {name:"xAI Voice Upload", desc:"Batch upload voice training data", local:true},
+  {name:"xAI Media Upload", desc:"Batch upload photos/videos", local:true},
+];
+
+function card(title, status, dotClass, meta, link, badge) {
+  return `<div class="card">
+    <div class="card-title">${title}${badge ? `<span class="badge">${badge}</span>` : ""}</div>
+    <div class="status"><span class="dot ${dotClass}"></span><span>${status}</span>${link ? `<a href="${link}" style="margin-left:auto;font-size:.7rem;">→</a>` : ""}</div>
+    ${meta ? `<div class="meta">${meta}</div>` : ""}
+  </div>`;
 }
 
-// Render workflow cards (static — link to GitHub Actions)
-const repoUrl = "https://github.com/onewishlabs/onewishlabs";
-const grid = document.getElementById("agents-grid");
+const agGrid = document.getElementById("agents-grid");
 WORKFLOWS.forEach(w => {
-  const link = `${repoUrl}/actions/workflows/${w.file}`;
-  grid.innerHTML += renderCard(w.name, "View on GitHub", "dot-grey", "Click to see latest runs", link);
+  agGrid.innerHTML += card(w.name, "View on GitHub", "dot-grey", w.desc, `${REPO}/actions/workflows/${w.file}`);
 });
 
-// Try to load last_drift_check.json
-fetch("last_drift_check.json")
-  .then(r => r.ok ? r.json() : null)
-  .then(data => {
-    if (!data) return;
-    const card = document.querySelector(`[data-id="drift-detection"]`);
-    document.getElementById("last-updated").textContent =
-      `Last drift check: ${data.checked_at || "unknown"} — Run #${data.workflow_run_id || "?"}`;
-  })
-  .catch(() => {});
+const acGrid = document.getElementById("accounts-grid");
+ACCOUNTS.forEach(a => {
+  const typeBadge = {personal:"personal",enterprise:"enterprise",org:"org"}[a.type] || a.type;
+  acGrid.innerHTML += card(
+    a.name,
+    a.type.charAt(0).toUpperCase()+a.type.slice(1),
+    "dot-yellow",
+    `<span class="acct-email">${a.email}</span><br>IDE: ${a.ide} | LLMs: ${a.llms.slice(0,3).join(", ")}…`,
+    `${REPO}/blob/main/registry/account_registry.json`,
+    typeBadge
+  );
+});
 
-// Accounts section — static placeholder
-const accountsGrid = document.getElementById("accounts-grid");
-accountsGrid.innerHTML = renderCard(
-  "Personal Account",
-  "Configure in registry",
-  "dot-yellow",
-  "Edit registry/account_registry.json to add your accounts",
-  `${repoUrl}/blob/main/registry/account_registry.json`
-);
+const pfGrid = document.getElementById("platforms-grid");
+PLATFORMS.forEach(p => {
+  pfGrid.innerHTML += card(p.name, "Add secret to configure", "dot-yellow", `Category: ${p.cat}`, `${REPO}/blob/main/registry/SECRETS_SETUP.md`);
+});
 
-document.getElementById("last-updated").textContent =
-  `Dashboard rendered: ${new Date().toUTCString()}`;
+const igGrid = document.getElementById("ingest-grid");
+INGEST.forEach(i => {
+  igGrid.innerHTML += card(
+    i.name,
+    i.local ? "Run locally" : "Run via Actions",
+    i.local ? "dot-purple" : "dot-grey",
+    i.desc,
+    i.local ? null : `${REPO}/actions/workflows/desktop-ingest.yml`
+  );
+});
+
+document.getElementById("last-updated").textContent = `Dashboard rendered: ${new Date().toUTCString()} | ${PLATFORMS.length} platforms | ${ACCOUNTS.length} accounts | ${WORKFLOWS.length} workflows`;
 </script>
 </body>
 </html>

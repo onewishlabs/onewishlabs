@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "Sync scope: all | account-config | ide-sync | llm-wiring | data-store | readme | audit"
+        description: "Sync scope: all | secret-audit | account-config | ide-sync | llm-wiring | microsoft | google | xai | platforms | readme | drift"
         required: false
         default: "all"
       account_id:
-        description: "Target account ID (leave blank for all active accounts)"
+        description: "Target account ID (blank = all active accounts)"
         required: false
         default: ""
       dry_run:
@@ -18,7 +18,6 @@ on:
         required: false
         default: "false"
   schedule:
-    # Nightly drift detection at 02:00 UTC
     - cron: "0 2 * * *"
 
 permissions:
@@ -27,7 +26,6 @@ permissions:
   actions: write
 
 jobs:
-  # ── Guard: only run on labeled issues or explicit dispatch ──────────────
   gate:
     name: Determine trigger scope
     runs-on: ubuntu-latest
@@ -42,7 +40,7 @@ jobs:
         run: |
           if [[ "${{ github.event_name }}" == "issues" ]]; then
             LABEL="${{ github.event.label.name }}"
-            if [[ "$LABEL" != "agent:sync-all" && "$LABEL" != agent:sync-* ]]; then
+            if [[ "$LABEL" != "agent:sync-all" && ! "$LABEL" =~ ^agent:sync ]]; then
               echo "scope=skip" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -61,48 +59,141 @@ jobs:
           fi
           echo "account_id=" >> "$GITHUB_OUTPUT" || true
 
-  # ── Run the swarm controller ─────────────────────────────────────────────
-  orchestrate:
-    name: Orchestrate sub-agents
+  # ── Layer 0: Secret Audit (always first) ────────────────────────────────
+  secret-audit:
+    name: Secret Audit
     needs: gate
-    if: needs.gate.outputs.scope != 'skip'
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'secret-audit')
+    uses: ./.github/workflows/secret-audit.yml
+    with:
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  # ── Layer 1: Account Config ──────────────────────────────────────────────
+  account-config:
+    name: Account Config
+    needs: [gate, secret-audit]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'account-config')
+    uses: ./.github/workflows/account-config.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  # ── Layer 2: IDE + LLM (parallel) ───────────────────────────────────────
+  ide-sync:
+    name: IDE Sync
+    needs: [gate, account-config]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'ide-sync')
+    uses: ./.github/workflows/ide-sync.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  llm-wiring:
+    name: LLM Wiring
+    needs: [gate, account-config]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'llm-wiring')
+    uses: ./.github/workflows/llm-wiring.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  data-store:
+    name: Data Store
+    needs: [gate, account-config]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'data-store')
+    uses: ./.github/workflows/data-store.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  # ── Layer 3: Platform Wiring (parallel, depend on llm-wiring) ───────────
+  microsoft-wiring:
+    name: Microsoft Wiring
+    needs: [gate, account-config, llm-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'microsoft')
+    uses: ./.github/workflows/microsoft-wiring.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  google-wiring:
+    name: Google Wiring
+    needs: [gate, account-config, llm-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'google')
+    uses: ./.github/workflows/google-wiring.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  xai-wiring:
+    name: xAI Wiring
+    needs: [gate, account-config, llm-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'xai')
+    uses: ./.github/workflows/xai-wiring.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  platform-wiring:
+    name: Multi-Platform Wiring
+    needs: [gate, account-config, llm-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'platforms')
+    uses: ./.github/workflows/platform-wiring.yml
+    with:
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  # ── Layer 4: README + Drift (depend on platform wiring) ─────────────────
+  readme-generator:
+    name: Profile READMEs
+    needs: [gate, account-config, google-wiring, microsoft-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'readme')
+    uses: ./.github/workflows/readme-generator.yml
+    with:
+      account_id: ${{ needs.gate.outputs.account_id }}
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  drift-detection:
+    name: Drift Detection
+    needs: [gate, ide-sync, llm-wiring, data-store, microsoft-wiring, google-wiring, xai-wiring, platform-wiring]
+    if: needs.gate.outputs.scope != 'skip' && (needs.gate.outputs.scope == 'all' || needs.gate.outputs.scope == 'drift')
+    uses: ./.github/workflows/drift-detection.yml
+    with:
+      dry_run: ${{ needs.gate.outputs.dry_run }}
+    secrets: inherit
+
+  # ── Final: Post status ───────────────────────────────────────────────────
+  post-status:
+    name: Post orchestration status
+    needs: [readme-generator, drift-detection]
+    if: always() && github.event_name == 'issues'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run swarm controller
-        env:
-          GH_TOKEN_PERSONAL_MAIN: ${{ secrets.GH_TOKEN_PERSONAL_MAIN }}
-          GH_TOKEN_ENTERPRISE_MAIN: ${{ secrets.GH_TOKEN_ENTERPRISE_MAIN }}
-        run: |
-          SCOPE="${{ needs.gate.outputs.scope }}"
-          DRY_RUN="${{ needs.gate.outputs.dry_run }}"
-          DRY_FLAG=""
-          [[ "$DRY_RUN" == "true" ]] && DRY_FLAG="--dry-run"
-
-          python -m agents.swarm.controller \
-            --owner "${{ github.repository_owner }}" \
-            --repo "${{ github.event.repository.name }}" \
-            --ref "${{ github.ref_name }}" \
-            --token-ref "GH_TOKEN_PERSONAL_MAIN" \
-            $DRY_FLAG
-
-      - name: Post status to triggering issue
-        if: github.event_name == 'issues'
-        uses: actions/github-script@v7
+      - uses: actions/github-script@v7
         with:
           script: |
+            const jobs = [
+              'secret-audit', 'account-config', 'ide-sync', 'llm-wiring',
+              'data-store', 'microsoft-wiring', 'google-wiring', 'xai-wiring',
+              'platform-wiring', 'readme-generator', 'drift-detection'
+            ];
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
               body: `## ✅ Orchestrator Run Complete\n\n` +
-                    `- Scope: \`${{ needs.gate.outputs.scope }}\`\n` +
-                    `- Dry run: \`${{ needs.gate.outputs.dry_run }}\`\n` +
-                    `- Triggered by: \`${{ needs.gate.outputs.triggered_by }}\`\n\n` +
-                    `Check the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for full logs.`
+                    `- **Scope:** \`${{ needs.gate.outputs.scope }}\`\n` +
+                    `- **Dry run:** \`${{ needs.gate.outputs.dry_run }}\`\n` +
+                    `- **Triggered by:** \`${{ needs.gate.outputs.triggered_by }}\`\n\n` +
+                    `**Agents run:** ${jobs.join(', ')}\n\n` +
+                    `See [full run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for logs.`
             });

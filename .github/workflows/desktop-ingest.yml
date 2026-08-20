@@ -1,0 +1,130 @@
+name: Desktop File Ingest Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Pipeline phase: scan | triage | sort | report | all"
+        required: false
+        default: "report"
+      source_dir:
+        description: "Source directory (local path — must be uploaded as artifact first)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (true/false)"
+        required: false
+        default: "true"
+
+# NOTE: The SCAN phase must be run LOCALLY because it needs filesystem access
+# to your ~/Desktop/dev_files (150 GB). Use the local runner instructions below.
+#
+# LOCAL USAGE:
+#   1. Install dependencies: pip install -r requirements.txt (none required beyond stdlib)
+#   2. Run scan locally:
+#      python -m ingest.desktop_ingest_pipeline scan \
+#        --source ~/Desktop/dev_files --output /tmp/ingest
+#   3. Upload manifest:
+#      gh workflow run desktop-ingest.yml -f phase=triage
+#      # Or run all phases locally:
+#      python -m ingest.desktop_ingest_pipeline triage --manifest /tmp/ingest/manifest.json
+#      python -m ingest.desktop_ingest_pipeline sort   --manifest /tmp/ingest/manifest.json
+#      python -m ingest.desktop_ingest_pipeline report --manifest /tmp/ingest/manifest.json
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest:
+    name: Process desktop dev files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download manifest artifact (if available)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ingest-manifest
+          path: /tmp/ingest/
+
+      - name: Run pipeline phase
+        run: |
+          PHASE="${{ inputs.phase }}"
+          MANIFEST="/tmp/ingest/manifest.json"
+
+          if [[ "$PHASE" == "scan" ]]; then
+            echo "::warning::Scan phase requires local filesystem access."
+            echo "Run locally: python -m ingest.desktop_ingest_pipeline scan --source ~/Desktop/dev_files --output /tmp/ingest"
+            exit 0
+          fi
+
+          if [[ ! -f "$MANIFEST" ]]; then
+            echo "::warning::manifest.json not found. Run scan phase locally first."
+            # Create a demo manifest for testing
+            python3 -c "
+import json, pathlib
+demo = {
+  'scanned_at': '2026-08-20T00:00:00Z',
+  'source_dir': 'DEMO - run scan locally',
+  'total_files': 0,
+  'total_size_bytes': 0,
+  'files': [],
+  'skipped': [],
+  '_note': 'This is a demo manifest. Run scan phase locally against your Desktop dev_files directory.'
+}
+pathlib.Path('/tmp/ingest').mkdir(parents=True, exist_ok=True)
+pathlib.Path('/tmp/ingest/manifest.json').write_text(json.dumps(demo, indent=2))
+print('Demo manifest created.')
+"
+          fi
+
+          if [[ "$PHASE" == "triage" || "$PHASE" == "all" ]]; then
+            python -m ingest.desktop_ingest_pipeline triage --manifest "$MANIFEST"
+          fi
+
+          if [[ "$PHASE" == "sort" || "$PHASE" == "all" ]]; then
+            python -m ingest.desktop_ingest_pipeline sort --manifest "$MANIFEST"
+          fi
+
+          if [[ "$PHASE" == "report" || "$PHASE" == "all" ]]; then
+            python -m ingest.desktop_ingest_pipeline report --manifest "$MANIFEST" --output /tmp/ingest
+          fi
+
+      - name: Upload updated manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-manifest
+          path: /tmp/ingest/manifest.json
+          if-no-files-found: ignore
+
+      - name: Upload ingest report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingest-report
+          path: /tmp/ingest/INGEST_REPORT.md
+          if-no-files-found: ignore
+
+      - name: Post report summary to GitHub
+        if: inputs.phase == 'report' || inputs.phase == 'all'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reportPath = '/tmp/ingest/INGEST_REPORT.md';
+            if (!fs.existsSync(reportPath)) {
+              console.log('No report to post.');
+              return;
+            }
+            const report = fs.readFileSync(reportPath, 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '[agent:ingest] Desktop Dev Files Ingest Report',
+              body: report.slice(0, 65000),
+              labels: ['agent:ingest']
+            });

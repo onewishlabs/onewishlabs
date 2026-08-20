@@ -1,44 +1,103 @@
 {
-  "registry_version": "1.0.0",
+  "registry_version": "2.0.0",
   "updated_at": "2026-08-20T00:00:00Z",
+  "_note": "All *_ref fields are NAMES of GitHub Secrets — never actual values. Replace REPLACE_WITH_* placeholders before running agents.",
   "github_accounts": [
     {
-      "id": "personal-main",
-      "username": "REPLACE_WITH_YOUR_USERNAME",
+      "id": "personal-icloud",
+      "username": "REPLACE_WITH_ICLOUD_GH_USERNAME",
       "type": "personal",
-      "display_name": "Your Name",
-      "primary_email": "REPLACE_WITH_YOUR_EMAIL",
-      "profile_repo": "REPLACE_WITH_YOUR_USERNAME",
-      "token_ref": "GH_TOKEN_PERSONAL_MAIN",
-      "ssh_key_ref": "GH_SSH_KEY_PERSONAL_MAIN",
-      "gpg_key_id": "",
-      "default_ide": "vscode",
-      "linked_llms": ["copilot-individual", "claude-sonnet"],
+      "display_name": "R Bailey (Personal / iCloud)",
+      "primary_email": "rbailey.713@icloud.com",
+      "profile_repo": "REPLACE_WITH_ICLOUD_GH_USERNAME",
+      "token_ref": "GH_TOKEN_PERSONAL_ICLOUD",
+      "ssh_key_ref": "GH_SSH_KEY_PERSONAL_ICLOUD",
+      "default_ide": "cursor",
+      "linked_llms": ["copilot-individual","chatgpt-pro","claude-sonnet","codex-cli","grok-personal","gemini-personal"],
       "linked_data_stores": [],
-      "pinned_repos": [],
-      "team_memberships": [],
       "copilot_plan": "individual",
       "active": true,
-      "notes": "Primary personal account"
+      "notes": "Primary personal GitHub via iCloud Apple ID"
     },
     {
-      "id": "enterprise-main",
-      "username": "REPLACE_WITH_ENTERPRISE_USERNAME",
-      "type": "enterprise",
-      "display_name": "Your Business Name",
-      "primary_email": "REPLACE_WITH_ENTERPRISE_EMAIL",
+      "id": "personal-gmail-713",
+      "username": "REPLACE_WITH_713_GH_USERNAME",
+      "type": "personal",
+      "display_name": "R Bailey (Gmail 713)",
+      "primary_email": "713rbailey@gmail.com",
       "profile_repo": "",
-      "token_ref": "GH_TOKEN_ENTERPRISE_MAIN",
-      "ssh_key_ref": "GH_SSH_KEY_ENTERPRISE_MAIN",
-      "gpg_key_id": "",
+      "token_ref": "GH_TOKEN_PERSONAL_713",
+      "ssh_key_ref": "GH_SSH_KEY_PERSONAL_713",
+      "default_ide": "vscode",
+      "linked_llms": ["gemini-personal","chatgpt-pro","copilot-individual"],
+      "linked_data_stores": ["google-workspace-713"],
+      "copilot_plan": "individual",
+      "active": true,
+      "notes": "Personal Google Workspace / Gemini Pro — merged to rbailey@powerconnection.com"
+    },
+    {
+      "id": "business-gmail-connectedai",
+      "username": "REPLACE_WITH_CONNECTEDAI_GH_USERNAME",
+      "type": "org",
+      "display_name": "Connected AI Ventures",
+      "primary_email": "connectedaiventures@gmail.com",
+      "profile_repo": "",
+      "token_ref": "GH_TOKEN_BUSINESS_CONNECTEDAI",
+      "ssh_key_ref": "GH_SSH_KEY_BUSINESS_CONNECTEDAI",
       "default_ide": "cursor",
-      "linked_llms": ["copilot-business", "openai-gpt4o"],
-      "linked_data_stores": ["supabase-prod"],
-      "pinned_repos": [],
-      "team_memberships": [],
+      "linked_llms": ["gemini-business","grok-business","chatgpt-pro","claude-sonnet","copilot-business","manus-agent"],
+      "linked_data_stores": ["google-workspace-connectedai","supabase-prod"],
       "copilot_plan": "business",
       "active": true,
-      "notes": "Enterprise / business account"
+      "notes": "Connected AI Ventures — Gemini Pro merged to rbailey@powerconnection.com"
+    },
+    {
+      "id": "enterprise-powerconnection",
+      "username": "REPLACE_WITH_POWERCONN_GH_USERNAME",
+      "type": "enterprise",
+      "display_name": "Power Connection",
+      "primary_email": "rbailey@powerconnection.com",
+      "profile_repo": "",
+      "token_ref": "GH_TOKEN_ENTERPRISE_POWERCONN",
+      "ssh_key_ref": "GH_SSH_KEY_ENTERPRISE_POWERCONN",
+      "default_ide": "vscode",
+      "linked_llms": ["copilot-business","m365-copilot","openai-gpt4o","gemini-business","grok-business","copilot-studio"],
+      "linked_data_stores": ["m365-sharepoint","supabase-prod","netzero-lending-db"],
+      "copilot_plan": "business",
+      "active": true,
+      "notes": "Power Connection enterprise — primary receiver for gmail Gemini merge"
+    },
+    {
+      "id": "enterprise-connectedenergy",
+      "username": "REPLACE_WITH_CONNECTEDENERGY_GH_USERNAME",
+      "type": "enterprise",
+      "display_name": "Connected Energy Services",
+      "primary_email": "rbailey@connectedenergyservices.com",
+      "profile_repo": "",
+      "token_ref": "GH_TOKEN_ENTERPRISE_CONNECTEDENERGY",
+      "ssh_key_ref": "GH_SSH_KEY_ENTERPRISE_CONNECTEDENERGY",
+      "default_ide": "cursor",
+      "linked_llms": ["copilot-business","openai-gpt4o","claude-sonnet","grok-business","gemini-business"],
+      "linked_data_stores": ["supabase-prod","netzero-lending-db"],
+      "copilot_plan": "business",
+      "active": true,
+      "notes": "Connected Energy Services enterprise"
+    },
+    {
+      "id": "xai-powerconnection",
+      "username": "REPLACE_WITH_XAI_GH_USERNAME",
+      "type": "enterprise",
+      "display_name": "xAI / X Power Connection",
+      "primary_email": "x@powerconnection.com",
+      "profile_repo": "",
+      "token_ref": "GH_TOKEN_XAI_POWERCONN",
+      "ssh_key_ref": "GH_SSH_KEY_XAI_POWERCONN",
+      "default_ide": "cursor",
+      "linked_llms": ["grok-personal","grok-business","xai-terminal-coding","xai-voice","xai-video-photo"],
+      "linked_data_stores": ["xai-data-store"],
+      "copilot_plan": "none",
+      "active": true,
+      "notes": "xAI Grok / X.com account for x@powerconnection.com"
     }
   ],
   "toolchain": {
@@ -48,16 +107,14 @@
         "name": "Visual Studio Code",
         "type": "vscode",
         "extensions": [
-          "github.copilot",
-          "github.copilot-chat",
-          "ms-python.python",
-          "ms-python.vscode-pylance",
-          "esbenp.prettier-vscode",
-          "dbaeumer.vscode-eslint",
-          "eamodio.gitlens",
-          "ms-azuretools.vscode-docker",
-          "redhat.vscode-yaml",
-          "github.vscode-github-actions"
+          "github.copilot","github.copilot-chat",
+          "ms-python.python","ms-python.vscode-pylance","ms-python.black-formatter",
+          "esbenp.prettier-vscode","dbaeumer.vscode-eslint",
+          "eamodio.gitlens","ms-azuretools.vscode-docker",
+          "redhat.vscode-yaml","github.vscode-github-actions",
+          "ms-vscode.azure-account","ms-vscode.powershell",
+          "google.cloudcode","continue.continue",
+          "tamasfe.even-better-toml","bradlc.vscode-tailwindcss"
         ],
         "settings_ref": "dotfiles/vscode/settings.json",
         "keybindings_ref": "dotfiles/vscode/keybindings.json",
@@ -69,10 +126,9 @@
         "name": "Cursor",
         "type": "cursor",
         "extensions": [
-          "github.copilot",
-          "ms-python.python",
-          "esbenp.prettier-vscode",
-          "eamodio.gitlens"
+          "github.copilot","ms-python.python",
+          "esbenp.prettier-vscode","eamodio.gitlens",
+          "continue.continue","ms-azuretools.vscode-docker","google.cloudcode"
         ],
         "settings_ref": "dotfiles/cursor/settings.json",
         "keybindings_ref": "dotfiles/cursor/keybindings.json",
@@ -83,82 +139,71 @@
         "id": "jetbrains-idea",
         "name": "IntelliJ IDEA",
         "type": "jetbrains",
-        "extensions": [
-          "GitHub Copilot",
-          "Prettier",
-          "GitToolBox"
-        ],
-        "settings_ref": "dotfiles/jetbrains/idea.xml",
-        "copilot_instructions_ref": ""
+        "extensions": ["GitHub Copilot","Prettier","GitToolBox","Continue"],
+        "settings_ref": "dotfiles/jetbrains/idea.xml"
+      },
+      {
+        "id": "replit",
+        "name": "Replit",
+        "type": "other",
+        "extensions": [],
+        "settings_ref": "dotfiles/replit/.replit"
+      },
+      {
+        "id": "antigravity",
+        "name": "AntiGravity IDE",
+        "type": "other",
+        "extensions": [],
+        "settings_ref": "dotfiles/antigravity/config.json"
       }
     ],
     "llms": [
-      {
-        "id": "copilot-individual",
-        "name": "GitHub Copilot (Individual)",
-        "provider": "github_copilot",
-        "model": "gpt-4o",
-        "enabled": true
-      },
-      {
-        "id": "copilot-business",
-        "name": "GitHub Copilot (Business)",
-        "provider": "github_copilot",
-        "model": "gpt-4o",
-        "enabled": true
-      },
-      {
-        "id": "openai-gpt4o",
-        "name": "OpenAI GPT-4o",
-        "provider": "openai",
-        "api_key_ref": "OPENAI_API_KEY",
-        "model": "gpt-4o",
-        "context_window": 128000,
-        "enabled": true
-      },
-      {
-        "id": "claude-sonnet",
-        "name": "Anthropic Claude Sonnet",
-        "provider": "anthropic",
-        "api_key_ref": "ANTHROPIC_API_KEY",
-        "model": "claude-sonnet-4-5",
-        "context_window": 200000,
-        "enabled": true
-      },
-      {
-        "id": "ollama-local",
-        "name": "Ollama (Local)",
-        "provider": "ollama",
-        "base_url": "http://localhost:11434",
-        "model": "llama3",
-        "enabled": false
-      }
+      {"id":"copilot-individual","name":"GitHub Copilot (Individual)","provider":"github_copilot","model":"gpt-4o","enabled":true},
+      {"id":"copilot-business","name":"GitHub Copilot (Business)","provider":"github_copilot","model":"gpt-4o","enabled":true},
+      {"id":"chatgpt-pro","name":"ChatGPT Pro","provider":"openai","api_key_ref":"OPENAI_API_KEY","model":"gpt-4o","context_window":128000,"enabled":true},
+      {"id":"openai-gpt4o","name":"OpenAI GPT-4o API","provider":"openai","api_key_ref":"OPENAI_API_KEY","model":"gpt-4o","context_window":128000,"enabled":true},
+      {"id":"codex-cli","name":"OpenAI Codex CLI","provider":"openai","api_key_ref":"OPENAI_API_KEY","model":"codex-mini-latest","context_window":32000,"enabled":true},
+      {"id":"claude-sonnet","name":"Anthropic Claude Sonnet","provider":"anthropic","api_key_ref":"ANTHROPIC_API_KEY","model":"claude-sonnet-4-5","context_window":200000,"enabled":true},
+      {"id":"gemini-personal","name":"Google Gemini Pro (Personal)","provider":"google","api_key_ref":"GOOGLE_AI_API_KEY_PERSONAL","model":"gemini-1.5-pro","context_window":2000000,"enabled":true},
+      {"id":"gemini-business","name":"Google Gemini Pro (Business)","provider":"google","api_key_ref":"GOOGLE_AI_API_KEY_BUSINESS","model":"gemini-1.5-pro","context_window":2000000,"enabled":true},
+      {"id":"grok-personal","name":"xAI Grok 4 (Personal Super Heavy)","provider":"xai","api_key_ref":"XAI_API_KEY_PERSONAL","model":"grok-4","context_window":131072,"enabled":true},
+      {"id":"grok-business","name":"xAI Grok 4 (Business Super Heavy)","provider":"xai","api_key_ref":"XAI_API_KEY_BUSINESS","model":"grok-4","context_window":131072,"enabled":true},
+      {"id":"xai-terminal-coding","name":"xAI Terminal Coding Agent","provider":"xai","api_key_ref":"XAI_API_KEY_BUSINESS","model":"grok-4","base_url":"https://api.x.ai/v1","enabled":true},
+      {"id":"xai-voice","name":"xAI Voice Agent","provider":"xai","api_key_ref":"XAI_API_KEY_BUSINESS","model":"grok-4-voice","base_url":"https://api.x.ai/v1","enabled":true},
+      {"id":"xai-video-photo","name":"xAI Video & Photo Agent","provider":"xai","api_key_ref":"XAI_API_KEY_BUSINESS","model":"grok-4-vision","base_url":"https://api.x.ai/v1","enabled":true},
+      {"id":"m365-copilot","name":"Microsoft 365 Copilot Business","provider":"other","api_key_ref":"AZURE_OPENAI_API_KEY","model":"gpt-4o","base_url":"https://REPLACE_AZURE_ENDPOINT.openai.azure.com","enabled":true},
+      {"id":"ms-copilot-personal","name":"Microsoft Personal Copilot","provider":"other","api_key_ref":"MS_COPILOT_PERSONAL_TOKEN_REF","model":"gpt-4o","enabled":true},
+      {"id":"copilot-studio","name":"Copilot Studio / Azure AI Foundry","provider":"other","api_key_ref":"AZURE_AI_FOUNDRY_KEY","model":"gpt-4o","base_url":"https://REPLACE_FOUNDRY_ENDPOINT.cognitiveservices.azure.com","enabled":true},
+      {"id":"manus-agent","name":"Manus AI Agent","provider":"other","api_key_ref":"MANUS_API_KEY","model":"manus-1","base_url":"https://api.manus.im/v1","enabled":true},
+      {"id":"perplexity-web","name":"Perplexity AI (Web Search)","provider":"other","api_key_ref":"PERPLEXITY_API_KEY","model":"llama-3.1-sonar-huge-128k-online","base_url":"https://api.perplexity.ai","enabled":true},
+      {"id":"perplexity-computer","name":"Perplexity Computer Use","provider":"other","api_key_ref":"PERPLEXITY_API_KEY","model":"llama-3.1-sonar-huge-128k-online","base_url":"https://api.perplexity.ai","enabled":true},
+      {"id":"meta-ai","name":"Meta AI (Llama)","provider":"other","api_key_ref":"META_AI_API_KEY","model":"llama-3.1-405b","base_url":"https://api.meta.ai/v1","enabled":true},
+      {"id":"replit-ai","name":"Replit AI Agent","provider":"other","api_key_ref":"REPLIT_API_KEY","model":"replit-code-v1-5","enabled":true},
+      {"id":"antigravity-ai","name":"AntiGravity AI","provider":"other","api_key_ref":"ANTIGRAVITY_API_KEY","model":"antigravity-1","enabled":true},
+      {"id":"ollama-local","name":"Ollama (Local Fallback)","provider":"ollama","base_url":"http://localhost:11434","model":"llama3","enabled":false}
     ],
     "data_stores": [
-      {
-        "id": "supabase-prod",
-        "name": "Supabase Production",
-        "type": "supabase",
-        "connection_string_ref": "SUPABASE_URL",
-        "env_var_name": "SUPABASE_URL",
-        "enabled": true
-      },
-      {
-        "id": "postgres-local",
-        "name": "Local Postgres",
-        "type": "postgres",
-        "connection_string_ref": "DATABASE_URL_LOCAL",
-        "env_var_name": "DATABASE_URL",
-        "enabled": false
-      },
-      {
-        "id": "redis-cache",
-        "name": "Redis Cache",
-        "type": "redis",
-        "connection_string_ref": "REDIS_URL",
-        "env_var_name": "REDIS_URL",
-        "enabled": false
-      }
+      {"id":"supabase-prod","name":"Supabase Production","type":"supabase","connection_string_ref":"SUPABASE_URL","env_var_name":"SUPABASE_URL","enabled":true},
+      {"id":"google-workspace-713","name":"Google Workspace (713rbailey)","type":"other","connection_string_ref":"GOOGLE_WORKSPACE_SA_KEY_713","env_var_name":"GOOGLE_SA_KEY_713","enabled":true},
+      {"id":"google-workspace-connectedai","name":"Google Workspace (connectedaiventures)","type":"other","connection_string_ref":"GOOGLE_WORKSPACE_SA_KEY_CONNECTEDAI","env_var_name":"GOOGLE_SA_KEY_CONNECTEDAI","enabled":true},
+      {"id":"m365-sharepoint","name":"Microsoft 365 SharePoint / Graph","type":"other","connection_string_ref":"AZURE_AD_CLIENT_SECRET","env_var_name":"AZURE_AD_CLIENT_SECRET","schema_ref":"registry/m365_graph_schema.json","enabled":true},
+      {"id":"netzero-lending-db","name":"NetZero Lending.io DB","type":"postgres","connection_string_ref":"NETZERO_DB_URL","env_var_name":"NETZERO_DB_URL","enabled":true},
+      {"id":"xai-data-store","name":"xAI Grok Data Store","type":"other","connection_string_ref":"XAI_DATA_STORE_KEY","env_var_name":"XAI_DATA_STORE_KEY","enabled":true},
+      {"id":"replit-db","name":"Replit DB","type":"other","connection_string_ref":"REPLIT_DB_URL","env_var_name":"REPLIT_DB_URL","enabled":false},
+      {"id":"postgres-local","name":"Local Postgres (dev)","type":"postgres","connection_string_ref":"DATABASE_URL_LOCAL","env_var_name":"DATABASE_URL","enabled":false}
+    ],
+    "external_platforms": [
+      {"id":"microsoft-graph","name":"Microsoft Graph API","category":"microsoft","client_id_ref":"AZURE_AD_CLIENT_ID","client_secret_ref":"AZURE_AD_CLIENT_SECRET","tenant_id_ref":"AZURE_AD_TENANT_ID","scopes":["User.Read","Mail.Read","Calendars.ReadWrite","Files.ReadWrite","Sites.ReadWrite.All"],"enabled":true},
+      {"id":"microsoft-power-apps","name":"Microsoft Power Apps","category":"microsoft","client_id_ref":"AZURE_AD_CLIENT_ID","client_secret_ref":"AZURE_AD_CLIENT_SECRET","tenant_id_ref":"AZURE_AD_TENANT_ID","enabled":true},
+      {"id":"google-cloud","name":"Google Cloud Platform","category":"google","api_key_ref":"GOOGLE_CLOUD_API_KEY","service_account_ref":"GOOGLE_CLOUD_SA_KEY","project_id_ref":"GOOGLE_CLOUD_PROJECT_ID","enabled":true},
+      {"id":"google-workspace-admin","name":"Google Workspace Admin","category":"google","service_account_ref":"GOOGLE_WORKSPACE_SA_KEY_CONNECTEDAI","enabled":true},
+      {"id":"netzero-lending","name":"NetZero Lending.io API","category":"fintech","api_key_ref":"NETZERO_API_KEY","base_url":"https://api.netzero.lending.io/v1","enabled":true},
+      {"id":"replit-platform","name":"Replit Platform","category":"dev","api_key_ref":"REPLIT_API_KEY","enabled":true},
+      {"id":"antigravity-platform","name":"AntiGravity Platform","category":"dev","api_key_ref":"ANTIGRAVITY_API_KEY","enabled":true},
+      {"id":"manus-platform","name":"Manus AI Platform","category":"ai-agent","api_key_ref":"MANUS_API_KEY","enabled":true},
+      {"id":"perplexity-platform","name":"Perplexity AI Platform","category":"ai-agent","api_key_ref":"PERPLEXITY_API_KEY","enabled":true},
+      {"id":"meta-ai-platform","name":"Meta AI Platform","category":"ai-agent","api_key_ref":"META_AI_API_KEY","enabled":true},
+      {"id":"xai-platform","name":"xAI / Grok Platform","category":"ai-agent","api_key_ref":"XAI_API_KEY_BUSINESS","enabled":true}
     ]
   }
 }

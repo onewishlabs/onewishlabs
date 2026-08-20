@@ -1,0 +1,114 @@
+[
+  {
+    "id": "secret-audit",
+    "workflow": "secret-audit.yml",
+    "depends_on": [],
+    "inputs": {
+      "dry_run": "false"
+    },
+    "retry": 1
+  },
+  {
+    "id": "account-config",
+    "workflow": "account-config.yml",
+    "depends_on": [
+      "secret-audit"
+    ],
+    "inputs": {},
+    "retry": 2
+  },
+  {
+    "id": "ide-sync",
+    "workflow": "ide-sync.yml",
+    "depends_on": [
+      "account-config"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "llm-wiring",
+    "workflow": "llm-wiring.yml",
+    "depends_on": [
+      "account-config"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "data-store",
+    "workflow": "data-store.yml",
+    "depends_on": [
+      "account-config"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "microsoft-wiring",
+    "workflow": "microsoft-wiring.yml",
+    "depends_on": [
+      "account-config",
+      "llm-wiring"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "google-wiring",
+    "workflow": "google-wiring.yml",
+    "depends_on": [
+      "account-config",
+      "llm-wiring"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "xai-wiring",
+    "workflow": "xai-wiring.yml",
+    "depends_on": [
+      "account-config",
+      "llm-wiring"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "platform-wiring",
+    "workflow": "platform-wiring.yml",
+    "depends_on": [
+      "account-config",
+      "llm-wiring"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "readme-generator",
+    "workflow": "readme-generator.yml",
+    "depends_on": [
+      "account-config",
+      "google-wiring",
+      "microsoft-wiring"
+    ],
+    "inputs": {},
+    "retry": 1
+  },
+  {
+    "id": "drift-detection",
+    "workflow": "drift-detection.yml",
+    "depends_on": [
+      "ide-sync",
+      "llm-wiring",
+      "data-store",
+      "microsoft-wiring",
+      "google-wiring",
+      "xai-wiring",
+      "platform-wiring",
+      "readme-generator"
+    ],
+    "inputs": {},
+    "retry": 1
+  }
+]
