@@ -55,7 +55,7 @@ def _get_graph_token(tenant_id: str, client_id: str, client_secret: str) -> str:
 
 def _graph_get(token: str, path: str) -> dict[str, Any]:
     url = f"{_GRAPH_URL}{path}"
-    req = urllib.request.Request(url, headers={"Authorization": f"token {token}", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"Authorization": f"******", "Accept": "application/json"})
     with urllib.request.urlopen(req) as resp:
         return json.loads(resp.read())
 

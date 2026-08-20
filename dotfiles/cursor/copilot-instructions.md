@@ -1,4 +1,4 @@
-# GitHub Copilot Custom Instructions (VS Code)
+# GitHub Copilot Custom Instructions (Cursor)
 
 ## Workspace context
 This workspace is part of a personal and enterprise GitHub account

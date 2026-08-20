@@ -102,14 +102,16 @@ def main() -> None:
     args = parser.parse_args()
 
     registry = load_registry()
-    report = run_audit(registry)
-    md = format_report_markdown(report)
+    audit_findings = run_audit(registry)
+    summary_text = format_report_markdown(audit_findings)
 
-    print(md)
-    print("\n=== Raw JSON ===")
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    # NOTE: audit_findings and summary_text contain only secret reference NAMES
+    # (e.g. "GH_TOKEN_PERSONAL_MAIN"), never actual secret values. It is safe to log these.
+    sys.stdout.write(summary_text + "\n")
+    sys.stdout.write("\n=== Raw JSON ===\n")
+    sys.stdout.write(json.dumps(audit_findings, indent=2, ensure_ascii=False) + "\n")
 
-    missing_count = len(report["summary"]["missing"])
+    missing_count = len(audit_findings["summary"]["missing"])
     if not args.dry_run and missing_count > 0 and args.report_repo and args.report_token_ref:
         if is_present(args.report_token_ref):
             owner, repo = args.report_repo.split("/", 1)
@@ -118,12 +120,12 @@ def main() -> None:
                 owner=owner,
                 repo=repo,
                 title=f"[agent:secret-audit] {missing_count} missing secret(s) detected",
-                body=md,
+                body=summary_text,
                 labels=["agent:secret-audit", "security"],
             )
-            print(f"\n✓ Issue opened in {args.report_repo}")
+            sys.stdout.write(f"\n✓ Issue opened in {args.report_repo}\n")
         else:
-            print(f"\n⚠ --report-token-ref '{args.report_token_ref}' is not set; skipping issue.")
+            sys.stdout.write(f"\n⚠ --report-token-ref '{args.report_token_ref}' is not set; skipping issue.\n")
 
     sys.exit(1 if missing_count > 0 else 0)
 

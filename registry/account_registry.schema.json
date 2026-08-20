@@ -102,6 +102,11 @@
         "data_stores": {
           "type": "array",
           "items": { "$ref": "#/$defs/dataStoreConfig" }
+        },
+        "external_platforms": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/externalPlatformConfig" },
+          "description": "Non-GitHub platforms (Microsoft, Google, Manus, Perplexity, etc.)"
         }
       },
       "additionalProperties": false
@@ -180,6 +185,28 @@
           "type": "string",
           "description": "The environment variable name to use in .env.template, e.g. DATABASE_URL"
         },
+        "enabled": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "externalPlatformConfig": {
+      "type": "object",
+      "required": ["id", "name", "category"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["microsoft", "google", "ai-agent", "dev", "fintech", "other"]
+        },
+        "base_url": { "type": "string" },
+        "api_key_ref": { "type": "string", "description": "GitHub Secret name — never the actual value" },
+        "client_id_ref": { "type": "string" },
+        "client_secret_ref": { "type": "string" },
+        "tenant_id_ref": { "type": "string" },
+        "service_account_ref": { "type": "string" },
+        "project_id_ref": { "type": "string" },
+        "scopes": { "type": "array", "items": { "type": "string" } },
         "enabled": { "type": "boolean", "default": true }
       },
       "additionalProperties": false

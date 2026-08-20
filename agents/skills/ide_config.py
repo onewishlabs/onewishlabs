@@ -59,7 +59,7 @@ def save_extensions_list(extensions_ref: str, extensions: list[str]) -> None:
 
 def generate_extensions_install_script(extensions: list[str], ide_type: str = "vscode") -> str:
     """Return a shell script that installs all extensions via the CLI."""
-    cmd = "code" if ide_type in ("vscode", "cursor") else "code"
+    cmd = "cursor" if ide_type == "cursor" else "code"
     lines = [f"{cmd} --install-extension {ext} --force" for ext in sorted(set(extensions))]
     return "#!/usr/bin/env bash\nset -euo pipefail\n\n" + "\n".join(lines) + "\n"
 
