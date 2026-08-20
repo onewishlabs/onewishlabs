@@ -1,0 +1,12 @@
+[
+  { "key": "ctrl+shift+p", "command": "workbench.action.showCommands" },
+  { "key": "ctrl+`", "command": "workbench.action.terminal.toggleTerminal" },
+  { "key": "ctrl+shift+`", "command": "workbench.action.terminal.new" },
+  { "key": "ctrl+b", "command": "workbench.action.toggleSidebarVisibility" },
+  { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+  { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+  { "key": "ctrl+shift+x", "command": "workbench.view.extensions" },
+  { "key": "alt+shift+f", "command": "editor.action.formatDocument" },
+  { "key": "ctrl+k ctrl+0", "command": "editor.foldAll" },
+  { "key": "ctrl+k ctrl+j", "command": "editor.unfoldAll" }
+]

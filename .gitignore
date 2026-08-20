@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Secrets — NEVER commit these
+.env
+*.env.local
+*.pem
+*.key
+*_rsa
+*_ed25519
+
+# State (committed intentionally to state/ branch; exclude from main)
+state/swarm_state.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE local files
+.vscode/settings.json
+.idea/workspace.xml
+
+# Generated outputs (committed intentionally by agents)
+# profile/generated/ — intentionally tracked

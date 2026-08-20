@@ -1,0 +1,67 @@
+name: Profile README Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      account_id:
+        description: "Account ID (blank = all)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run — write locally only (true/false)"
+        required: false
+        default: "true"
+  workflow_call:
+    inputs:
+      account_id:
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        type: string
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  readme-generator:
+    name: Generate and push profile READMEs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run README generator agent
+        env:
+          GH_TOKEN_PERSONAL_MAIN: ${{ secrets.GH_TOKEN_PERSONAL_MAIN }}
+          GH_TOKEN_ENTERPRISE_MAIN: ${{ secrets.GH_TOKEN_ENTERPRISE_MAIN }}
+        run: |
+          ACCOUNT_FLAG=""
+          [[ -n "${{ inputs.account_id }}" ]] && ACCOUNT_FLAG="--account-id ${{ inputs.account_id }}"
+          DRY_FLAG=""
+          [[ "${{ inputs.dry_run }}" == "true" ]] && DRY_FLAG="--dry-run"
+
+          python -m agents.sub_agents.readme_generator_agent \
+            $ACCOUNT_FLAG \
+            $DRY_FLAG
+
+      - name: Commit generated READMEs
+        if: inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/generated/ || true
+          git diff --cached --quiet || git commit -m "chore(readme): regenerate profile READMEs [skip ci]"
+          git push || true
+
+      - name: Upload generated READMEs
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-readmes
+          path: profile/generated/
+          if-no-files-found: ignore

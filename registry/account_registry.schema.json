@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GitHub Account & Toolchain Registry Schema",
+  "description": "Defines the structure for registering personal, enterprise, and org GitHub accounts with their linked IDEs, LLMs, and data stores. Sensitive values are NEVER stored — only secret reference names.",
+  "type": "object",
+  "required": ["registry_version", "github_accounts", "toolchain"],
+  "properties": {
+    "registry_version": { "type": "string" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "github_accounts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/githubAccount" }
+    },
+    "toolchain": { "$ref": "#/$defs/toolchain" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "githubAccount": {
+      "type": "object",
+      "required": ["id", "username", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable unique identifier for this account entry, e.g. 'personal-main'"
+        },
+        "username": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["personal", "enterprise", "org"],
+          "description": "Account category"
+        },
+        "display_name": { "type": "string" },
+        "primary_email": {
+          "type": "string",
+          "description": "visibility: private"
+        },
+        "profile_repo": {
+          "type": "string",
+          "description": "Name of the <username>/<username> special profile repo, if it exists"
+        },
+        "token_ref": {
+          "type": "string",
+          "description": "Name of the GitHub Secret that holds the PAT for this account. NEVER store the actual token. visibility: never_store_without_confirmation"
+        },
+        "ssh_key_ref": {
+          "type": "string",
+          "description": "Name of the GitHub Secret that holds the SSH private key for this account. NEVER store the actual key. visibility: never_store_without_confirmation"
+        },
+        "gpg_key_id": {
+          "type": "string",
+          "description": "GPG key ID (not private key). visibility: private"
+        },
+        "default_ide": {
+          "type": "string",
+          "description": "ID matching a toolchain.ides entry, e.g. 'vscode'"
+        },
+        "linked_llms": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs matching toolchain.llms entries"
+        },
+        "linked_data_stores": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs matching toolchain.data_stores entries"
+        },
+        "pinned_repos": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Desired pinned repo names for this account"
+        },
+        "team_memberships": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Org/team slugs this account should be a member of. visibility: private"
+        },
+        "copilot_plan": {
+          "type": "string",
+          "enum": ["none", "individual", "business", "enterprise"],
+          "description": "GitHub Copilot subscription tier for this account"
+        },
+        "active": {
+          "type": "boolean",
+          "default": true,
+          "description": "Set to false to exclude this account from sync runs"
+        },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "toolchain": {
+      "type": "object",
+      "properties": {
+        "ides": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ideConfig" }
+        },
+        "llms": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/llmConfig" }
+        },
+        "data_stores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dataStoreConfig" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ideConfig": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "description": "e.g. 'vscode', 'cursor', 'jetbrains-idea'" },
+        "name": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["vscode", "cursor", "jetbrains", "neovim", "other"]
+        },
+        "extensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Extension IDs or plugin names to ensure are installed"
+        },
+        "settings_ref": {
+          "type": "string",
+          "description": "Relative path to the canonical settings file in dotfiles/"
+        },
+        "keybindings_ref": { "type": "string" },
+        "snippets_ref": { "type": "string" },
+        "copilot_instructions_ref": {
+          "type": "string",
+          "description": "Relative path to the .github/copilot-instructions.md template"
+        }
+      },
+      "additionalProperties": false
+    },
+    "llmConfig": {
+      "type": "object",
+      "required": ["id", "name", "provider"],
+      "properties": {
+        "id": { "type": "string", "description": "e.g. 'copilot-business', 'openai-gpt4o', 'claude-sonnet', 'ollama-local'" },
+        "name": { "type": "string" },
+        "provider": {
+          "type": "string",
+          "enum": ["github_copilot", "openai", "anthropic", "google", "xai", "mistral", "ollama", "other"]
+        },
+        "base_url": {
+          "type": "string",
+          "description": "API base URL. For local models only; for cloud providers this is inferred."
+        },
+        "api_key_ref": {
+          "type": "string",
+          "description": "Name of the GitHub Secret holding the API key. NEVER store the actual key. visibility: never_store_without_confirmation"
+        },
+        "model": { "type": "string", "description": "Default model name, e.g. 'gpt-4o'" },
+        "context_window": { "type": "integer" },
+        "enabled": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "dataStoreConfig": {
+      "type": "object",
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["postgres", "supabase", "redis", "mongodb", "sqlite", "mysql", "notion", "airtable", "s3", "other"]
+        },
+        "connection_string_ref": {
+          "type": "string",
+          "description": "Name of the GitHub Secret holding the connection string. NEVER store the actual value. visibility: never_store_without_confirmation"
+        },
+        "schema_ref": {
+          "type": "string",
+          "description": "Relative path to schema/DDL file in this repo"
+        },
+        "env_var_name": {
+          "type": "string",
+          "description": "The environment variable name to use in .env.template, e.g. DATABASE_URL"
+        },
+        "enabled": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    }
+  }
+}

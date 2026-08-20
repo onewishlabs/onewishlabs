@@ -1,0 +1,164 @@
+{
+  "registry_version": "1.0.0",
+  "updated_at": "2026-08-20T00:00:00Z",
+  "github_accounts": [
+    {
+      "id": "personal-main",
+      "username": "REPLACE_WITH_YOUR_USERNAME",
+      "type": "personal",
+      "display_name": "Your Name",
+      "primary_email": "REPLACE_WITH_YOUR_EMAIL",
+      "profile_repo": "REPLACE_WITH_YOUR_USERNAME",
+      "token_ref": "GH_TOKEN_PERSONAL_MAIN",
+      "ssh_key_ref": "GH_SSH_KEY_PERSONAL_MAIN",
+      "gpg_key_id": "",
+      "default_ide": "vscode",
+      "linked_llms": ["copilot-individual", "claude-sonnet"],
+      "linked_data_stores": [],
+      "pinned_repos": [],
+      "team_memberships": [],
+      "copilot_plan": "individual",
+      "active": true,
+      "notes": "Primary personal account"
+    },
+    {
+      "id": "enterprise-main",
+      "username": "REPLACE_WITH_ENTERPRISE_USERNAME",
+      "type": "enterprise",
+      "display_name": "Your Business Name",
+      "primary_email": "REPLACE_WITH_ENTERPRISE_EMAIL",
+      "profile_repo": "",
+      "token_ref": "GH_TOKEN_ENTERPRISE_MAIN",
+      "ssh_key_ref": "GH_SSH_KEY_ENTERPRISE_MAIN",
+      "gpg_key_id": "",
+      "default_ide": "cursor",
+      "linked_llms": ["copilot-business", "openai-gpt4o"],
+      "linked_data_stores": ["supabase-prod"],
+      "pinned_repos": [],
+      "team_memberships": [],
+      "copilot_plan": "business",
+      "active": true,
+      "notes": "Enterprise / business account"
+    }
+  ],
+  "toolchain": {
+    "ides": [
+      {
+        "id": "vscode",
+        "name": "Visual Studio Code",
+        "type": "vscode",
+        "extensions": [
+          "github.copilot",
+          "github.copilot-chat",
+          "ms-python.python",
+          "ms-python.vscode-pylance",
+          "esbenp.prettier-vscode",
+          "dbaeumer.vscode-eslint",
+          "eamodio.gitlens",
+          "ms-azuretools.vscode-docker",
+          "redhat.vscode-yaml",
+          "github.vscode-github-actions"
+        ],
+        "settings_ref": "dotfiles/vscode/settings.json",
+        "keybindings_ref": "dotfiles/vscode/keybindings.json",
+        "snippets_ref": "dotfiles/vscode/snippets/",
+        "copilot_instructions_ref": "dotfiles/vscode/copilot-instructions.md"
+      },
+      {
+        "id": "cursor",
+        "name": "Cursor",
+        "type": "cursor",
+        "extensions": [
+          "github.copilot",
+          "ms-python.python",
+          "esbenp.prettier-vscode",
+          "eamodio.gitlens"
+        ],
+        "settings_ref": "dotfiles/cursor/settings.json",
+        "keybindings_ref": "dotfiles/cursor/keybindings.json",
+        "snippets_ref": "dotfiles/cursor/snippets/",
+        "copilot_instructions_ref": "dotfiles/cursor/copilot-instructions.md"
+      },
+      {
+        "id": "jetbrains-idea",
+        "name": "IntelliJ IDEA",
+        "type": "jetbrains",
+        "extensions": [
+          "GitHub Copilot",
+          "Prettier",
+          "GitToolBox"
+        ],
+        "settings_ref": "dotfiles/jetbrains/idea.xml",
+        "copilot_instructions_ref": ""
+      }
+    ],
+    "llms": [
+      {
+        "id": "copilot-individual",
+        "name": "GitHub Copilot (Individual)",
+        "provider": "github_copilot",
+        "model": "gpt-4o",
+        "enabled": true
+      },
+      {
+        "id": "copilot-business",
+        "name": "GitHub Copilot (Business)",
+        "provider": "github_copilot",
+        "model": "gpt-4o",
+        "enabled": true
+      },
+      {
+        "id": "openai-gpt4o",
+        "name": "OpenAI GPT-4o",
+        "provider": "openai",
+        "api_key_ref": "OPENAI_API_KEY",
+        "model": "gpt-4o",
+        "context_window": 128000,
+        "enabled": true
+      },
+      {
+        "id": "claude-sonnet",
+        "name": "Anthropic Claude Sonnet",
+        "provider": "anthropic",
+        "api_key_ref": "ANTHROPIC_API_KEY",
+        "model": "claude-sonnet-4-5",
+        "context_window": 200000,
+        "enabled": true
+      },
+      {
+        "id": "ollama-local",
+        "name": "Ollama (Local)",
+        "provider": "ollama",
+        "base_url": "http://localhost:11434",
+        "model": "llama3",
+        "enabled": false
+      }
+    ],
+    "data_stores": [
+      {
+        "id": "supabase-prod",
+        "name": "Supabase Production",
+        "type": "supabase",
+        "connection_string_ref": "SUPABASE_URL",
+        "env_var_name": "SUPABASE_URL",
+        "enabled": true
+      },
+      {
+        "id": "postgres-local",
+        "name": "Local Postgres",
+        "type": "postgres",
+        "connection_string_ref": "DATABASE_URL_LOCAL",
+        "env_var_name": "DATABASE_URL",
+        "enabled": false
+      },
+      {
+        "id": "redis-cache",
+        "name": "Redis Cache",
+        "type": "redis",
+        "connection_string_ref": "REDIS_URL",
+        "env_var_name": "REDIS_URL",
+        "enabled": false
+      }
+    ]
+  }
+}
