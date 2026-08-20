@@ -1,0 +1,11 @@
+{
+  "_note": "AntiGravity IDE config — synced by ide_sync_agent",
+  "api_key_env": "ANTIGRAVITY_API_KEY",
+  "default_model": "antigravity-1",
+  "auto_complete": true,
+  "inline_suggestions": true,
+  "chat_enabled": true,
+  "refactor_on_save": false,
+  "languages": ["python", "typescript", "javascript", "go", "rust"],
+  "exclude_patterns": ["node_modules/", ".venv/", "__pycache__/", "dist/", ".git/"]
+}

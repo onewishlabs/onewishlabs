@@ -1,0 +1,68 @@
+name: Data Store Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      account_id:
+        description: "Account ID (blank = all)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (true/false)"
+        required: false
+        default: "false"
+  workflow_call:
+    inputs:
+      account_id:
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        type: string
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  data-store:
+    name: Verify data store connectivity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run data store agent
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          DATABASE_URL_LOCAL: ${{ secrets.DATABASE_URL_LOCAL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+        run: |
+          ACCOUNT_FLAG=""
+          [[ -n "${{ inputs.account_id }}" ]] && ACCOUNT_FLAG="--account-id ${{ inputs.account_id }}"
+          DRY_FLAG=""
+          [[ "${{ inputs.dry_run }}" == "true" ]] && DRY_FLAG="--dry-run"
+
+          python -m agents.sub_agents.data_store_agent \
+            $ACCOUNT_FLAG \
+            $DRY_FLAG
+
+      - name: Commit per-account .env fragments
+        if: inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dotfiles/ || true
+          git diff --cached --quiet || git commit -m "chore(data-store): update .env fragments [skip ci]"
+          git push || true
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-store-report
+          path: dotfiles/
+          if-no-files-found: ignore

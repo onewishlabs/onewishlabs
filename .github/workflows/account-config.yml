@@ -1,0 +1,60 @@
+name: Account Config Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      account_id:
+        description: "Account ID to check (leave blank for all active)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (true/false)"
+        required: false
+        default: "false"
+  workflow_call:
+    inputs:
+      account_id:
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        type: string
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  account-config:
+    name: Check and configure GitHub accounts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run account config agent
+        env:
+          GH_TOKEN_PERSONAL_MAIN: ${{ secrets.GH_TOKEN_PERSONAL_MAIN }}
+          GH_TOKEN_ENTERPRISE_MAIN: ${{ secrets.GH_TOKEN_ENTERPRISE_MAIN }}
+        run: |
+          ACCOUNT_FLAG=""
+          [[ -n "${{ inputs.account_id }}" ]] && ACCOUNT_FLAG="--account-id ${{ inputs.account_id }}"
+          DRY_FLAG=""
+          [[ "${{ inputs.dry_run }}" == "true" ]] && DRY_FLAG="--dry-run"
+
+          python -m agents.sub_agents.account_config_agent \
+            $ACCOUNT_FLAG \
+            $DRY_FLAG
+
+      - name: Upload findings
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: account-config-findings
+          path: state/
+          if-no-files-found: ignore
